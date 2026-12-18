@@ -4,11 +4,61 @@
 
 <h1 align="center">Nymphs Shader</h1>
 
-<p align="center">SKSE graphics plugin for Skyrim. A standalone fork of <a href="https://github.com/community-shaders/skyrim-community-shaders">Community Shaders</a>; not affiliated with or endorsed by the Community Shaders team.</p>
+<p align="center">SKSE graphics plugin for Skyrim. A standalone fork of <a href="https://github.com/community-shaders/skyrim-community-shaders">Community Shaders</a>, built on Twisted Shaders 1.1.0; not affiliated with or endorsed by the Community Shaders team.</p>
 
 <p align="center">Includes Dynamic Terrain Deformation 1.3.0.0, the CS Water Mod water shader tuning (caustics and parallax), and the Nymph leaf-green theme and logo.</p>
 
 <p align="center">Upstream <a href="https://github.com/community-shaders/skyrim-community-shaders">Community Shaders</a>: <a href="https://www.nexusmods.com/skyrimspecialedition/mods/86492"><b>Nexus</b></a> &nbsp;·&nbsp; <a href="https://discord.gg/nkrQybAsyy"><b>Discord</b></a> &nbsp;·&nbsp; <a href="./COPYING.txt"><b>License</b></a></p>
+
+## What is included
+
+Nymphs Shader keeps the Community Shaders plugin identity (`CommunityShaders.dll` and the `CommunityShaders` data folder) so settings and presets stay compatible. The package contains the parts below.
+
+### Added in Nymphs Shader
+
+- **Nymphs branding**: visible name `Nymphs Shader`, log `NymphsShader.log`, default theme **Nymphs Green**, light theme **Nymphs Light**, Nymph logo and monochrome logo, centered menu watermark logo, Nymphs Discord banner, and Nymphs links (Discord, website, GitHub page, Nexus). Translations for all 10 languages are updated.
+- **Deformable Terrain settings page**: a new shader menu page under Landscape & Textures. It edits `NMN_DeformableTerrain.ini` directly and applies changes live through DTD live reload. It has nine sections: Terrain Deformation, Snow, Snow on Roads, Snow Sparkle, Magic/Shouts/Explosions, Objects, Heat Sources, Weather, and Blood on Snow. It also has **Reload from INI** and **Reset to Defaults** buttons. The page appears only when `NMN_DeformableTerrain.dll` and its INI file exist.
+- **Nymphs water shader tuning** from CS Water Mod 1.5.3: caustics ×6.0 and parallax 30 / 24 / 120 in `WaterCaustics.hlsli` and `WaterParallax.hlsli`.
+- **Sun glare facing gate** in Sky Sync: sun glare fades out when the character faces away from the sun, ramps in when facing toward it, and stays on when the sun is overhead.
+- **Interior brightness reduction**: the Post Processing composite pass runs in interiors and multiplies the image by 0.65 (35% darker). UI and exteriors do not change.
+- **FOMOD installer**: the AIO package is a FOMOD installer with the Nymph logo and an optional **Nymphs Effect 11** install: ENB preset (`enbseries`, `enbseries.ini`, `d3dcompiler_43.dll`) and the Tabula Weather Look Community Shaders presets.
+- **Terrain Blending message**: when Dynamic Terrain Deformation is present, Terrain Blending is disabled and its message points to the Deformable Terrain page.
+
+### From Twisted Shaders 1.1.0
+
+- **Dynamic Terrain Deformation 1.3.0.0 bundled**: `NMN_DeformableTerrain.dll`, its INI with Terrain Blending compatibility, surface data folders, BehaviorDataInjector JSON, and licenses.
+- **Interior character-light fix** in `Lighting.hlsl`: converts the character light color to working space and applies the BRDF scale.
+- **Twisted features**:
+    - **Soft Body 1.1.5**
+    - **Fur Shells 1.1.1**
+    - **Body Fluids 0.15.0** (beta)
+    - **Snow Cover 1.5.2**
+    - **Order Independent Transparency 0.2.0** (beta; port of Community Shaders PR #2564)
+    - **Vanilla Fresnel 1.0.1** (port of Community Shaders PR #2332)
+    - **Cloud Relight 1.2.0**
+    - **Foliage Lighting 1.0.0**
+    - **Footstep Particles 1.3.0**
+    - **LOD Shadows 1.0.1**
+    - **Dynamic Settings 1.0.0**
+    - **VRAM Saver 0.2.0** (beta)
+- **Twisted changes to Community Shaders features**:
+    - **Upscaling**: DLSS-G frame generation.
+    - **Interior Sun**: window shadows and openings, with a window leak fix.
+    - **Skin**: race and sex material files, and fade of curvature spikes at silhouettes.
+    - **Shadows**: four sun shadow cascades and normal-offset bias in light masks.
+    - **Effects11**: weather list and state fixes.
+    - **Water Effects**: commit only valid refraction samples.
+    - **Grass Collision**: removed the collision load probe.
+    - **Shader cache**: keep used store blobs on trim.
+    - **Hair Specular**: fade the self-shadow at distance and estimate far self-shadow.
+    - **Physical Sky**: respect interior activation.
+    - **Snow Cover**: blood pools and foliage snow albedo.
+    - **LOD Shadows**: skip map art and keep interior cascades.
+    - **Order Independent Transparency**: log camera positions by component.
+
+### Community Shaders features in the base
+
+Atmosphere and Fog, CS Editor, Cloud Shadows, Developer Tools, Dynamic Cubemaps, Effects11, Exponential Height Fog, Extended Horizon, Extended Materials, Extended Translucency, Grass Collision, Grass Lighting, Grass Optimizations, HDR Display, Hair Specular, IBL, Interior Sun, LOD Blending, Light Limit Fix, Linear Lighting, Performance Overlay, Physical Sky, Post Processing, Procedural Aurora, ProceduralSun, Rain Refraction, Scene Manager, Screen Space GI, Screen-Space Shadows, Screenshot, Skin, Sky Sync, Skylighting, Subsurface Scattering, Terrain Blending, Terrain Helper, Terrain Shadows, Terrain Shadows - Heightmaps, Terrain Variation, Tree Wind, TruePBR, Unified Water, Upscaling, Volumetric Lighting, Volumetric Shadows, Water Effects, Wetness Effects, Wind.
 
 ## Requirements
 
