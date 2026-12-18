@@ -2725,7 +2725,7 @@ EARLY_DEPTH_STENCIL PS_OUTPUT main(PS_INPUT input, bool frontFace : SV_IsFrontFa
 #if defined(EYE_SHADING)
 	if (SharedData::eyeShadingSettings.Enabled != 0 && IsEyeMaterial()) {
 		EyeShading::ApplyCornea(material);
-#		if defined(DYNAMIC_CUBEMAPS)
+#		if defined(DYNAMIC_CUBEMAPS) && (defined(ENVMAP) || defined(MULTI_LAYER_PARALLAX) || defined(EYE))
 		envColor = 0.0;
 #		endif
 	}
