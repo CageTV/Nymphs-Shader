@@ -3,15 +3,15 @@
   <moduleName>Nymphs Shader</moduleName>
   <moduleImage path="fomod\images\nymphs-logo.png" showImage="true" showFade="true" height="400"/>
   <requiredInstallFiles>
-    <folder source="Interface" destination=""/>
-    <folder source="ParticleLights" destination=""/>
-    <folder source="Renderdoc" destination=""/>
-    <folder source="SKSE" destination=""/>
-    <folder source="Shaders" destination=""/>
-    <folder source="Textures" destination=""/>
-    <folder source="meshes" destination=""/>
-    <file source="THIRDPARTY.txt" destination=""/>
-    <file source="TerrainHelper.esp" destination=""/>
+    <folder source="Interface" destination="Interface"/>
+    <folder source="ParticleLights" destination="ParticleLights"/>
+    <folder source="Renderdoc" destination="Renderdoc"/>
+    <folder source="SKSE" destination="SKSE"/>
+    <folder source="Shaders" destination="Shaders"/>
+    <folder source="Textures" destination="Textures"/>
+    <folder source="meshes" destination="meshes"/>
+    <file source="THIRDPARTY.txt" destination="THIRDPARTY.txt"/>
+    <file source="TerrainHelper.esp" destination="TerrainHelper.esp"/>
   </requiredInstallFiles>
   <installSteps order="Explicit">
     <installStep name="Nymphs Shader Options">
