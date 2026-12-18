@@ -216,6 +216,22 @@ bool Hooks::BSShader_BeginTechnique::thunk(RE::BSShader* shader, uint32_t vertex
 
 	state->customVertexShader = nullptr;
 	state->customPixelShader = nullptr;
+
+	// TruePBR adds a Community Shaders-only descriptor flag, so the game has no vanilla
+	// shader for it and draws its blue error shader while our shader is compiling. Use the
+	// vanilla Lighting permutation in that case, as Landscape Seams does while compiling.
+	constexpr auto truePbrFlag = static_cast<uint32_t>(SIE::ShaderCache::LightingShaderFlags::TruePbr);
+	if (shader->shaderType.get() == RE::BSShader::Type::Lighting && (pixelDescriptor & truePbrFlag) != 0 && shaderCache->IsEnabled()) {
+		auto probeVertexDescriptor = state->modifiedVertexDescriptor;
+		auto probePixelDescriptor = state->modifiedPixelDescriptor;
+		auto* vertexShader = shaderCache->GetVertexShader(*shader, probeVertexDescriptor);
+		auto* pixelShader = skipPixelShader ? nullptr : shaderCache->GetPixelShader(*shader, probePixelDescriptor);
+		if (vertexShader == nullptr || (!skipPixelShader && pixelShader == nullptr)) {
+			vertexDescriptor &= ~truePbrFlag;
+			pixelDescriptor &= ~truePbrFlag;
+		}
+	}
+
 	bool shaderFound = func(shader, vertexDescriptor, pixelDescriptor, skipPixelShader);
 
 	const auto type = shader->shaderType.get();
