@@ -86,6 +86,10 @@ These changes were submitted to Community Shaders but are not in it yet.
 
 Atmosphere and Fog, CS Editor, Cloud Shadows, Developer Tools, Dynamic Cubemaps, Effects11, Exponential Height Fog, Extended Horizon, Extended Materials, Extended Translucency, Grass Collision, Grass Lighting, Grass Optimizations, HDR Display, Hair Specular, IBL, Interior Sun, LOD Blending, Light Limit Fix, Linear Lighting, Performance Overlay, Physical Sky, Post Processing, Procedural Aurora, ProceduralSun, Rain Refraction, Scene Manager, Screen Space GI, Screen-Space Shadows, Screenshot, Skin, Sky Sync, Skylighting, Subsurface Scattering, Terrain Blending, Terrain Helper, Terrain Shadows, Terrain Shadows - Heightmaps, Terrain Variation, Tree Wind, TruePBR, Unified Water, Upscaling, Volumetric Lighting, Volumetric Shadows, Water Effects, Wetness Effects, Wind.
 
+## Optional AMD FSR 4 patch
+
+An optional AMD FSR 4.1.2 patch is on the `amd-fsr4-patch` branch. It is not part of `master` or this package. That branch has `FSR4-PORT-README.md` with the one DLL download and the build and install steps.
+
 ## Requirements
 
 - Any terminal of your choice (e.g., PowerShell)
