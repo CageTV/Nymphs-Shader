@@ -1,0 +1,32 @@
+{
+    "_metadata": {
+        "version": "1.0.0",
+        "description": "Real Weathers Remastered 2.1.0 settings for ScreenSpaceGI, moved from its Overrides folder (not read by Community Shaders 2.0.0) into a Baseline file."
+    },
+    "AOPower": 2.0,
+    "AORadius": 1024.0,
+    "BlurRadius": 2.0,
+    "DepthDisocclusion": 0.10000000149011612,
+    "DepthFadeRange": [
+        40000.0,
+        50000.0
+    ],
+    "DistanceNormalisation": 2.0,
+    "EnableBlur": true,
+    "EnableExperimentalSpecularGI": false,
+    "EnableGI": true,
+    "EnableTemporalDenoiser": true,
+    "EnableVanillaSSAO": false,
+    "Enabled": true,
+    "GIDistanceCompensation": 0.0,
+    "GIRadius": 1024.0,
+    "GISaturation": 0.7999998927116394,
+    "GIStrength": 1.0,
+    "MaxAccumFrames": 16,
+    "MinScreenRadius": 0.009999999776482582,
+    "NormalDisocclusion": 0.10000000149011612,
+    "NumSlices": 4,
+    "NumSteps": 8,
+    "ResolutionMode": 1,
+    "Thickness": 32.0
+}

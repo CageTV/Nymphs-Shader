@@ -1,0 +1,19 @@
+{
+    "_metadata": {
+        "version": "1.0.0",
+        "description": "Real Weathers Remastered 2.1.0 settings for SkySync, moved from its Overrides folder (not read by Community Shaders 2.0.0) into a Baseline file."
+    },
+    "CrescentMoonIntensity": 0.25,
+    "CustomAngle": -35.0,
+    "DimSunlightUnderHorizon": true,
+    "DimVolumetricLighting": true,
+    "Enabled": true,
+    "FullMoonIntensity": 1.0,
+    "HorizonFadeHours": 1.5,
+    "MinShadowElevation": 10.0,
+    "MoonLightSource": 1,
+    "NewMoonIntensity": 0.0,
+    "ShadowTransitionDuration": 100.0,
+    "SunPath": 1,
+    "UseAlternateSunPath": true
+}

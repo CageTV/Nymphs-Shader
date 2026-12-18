@@ -1,0 +1,8 @@
+{
+    "name": "Tabula Weather Look",
+    "author": "Tabula Rasa",
+    "version": "1.0.0",
+    "csVersion": "2.0.0",
+    "type": "Baseline",
+    "description": "Baseline pack for the Tabula list with Real Weathers Remastered. 1.0.0 only restores the Community Shaders settings that Real Weathers Remastered ships in its Overrides folder (Sky Sync, SSGI, Wetness, Cloud Shadows, Grass Lighting); Community Shaders 2.0 no longer reads that folder. HDR is deliberately not included."
+}

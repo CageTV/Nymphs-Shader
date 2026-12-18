@@ -1,0 +1,11 @@
+{
+    "_metadata": {
+        "version": "1.0.0",
+        "description": "Real Weathers Remastered 2.1.0 settings for GrassLighting, moved from its Overrides folder (not read by Community Shaders 2.0.0) into a Baseline file."
+    },
+    "BasicGrassBrightness": 0.75,
+    "Glossiness": 20.0,
+    "OverrideComplexGrassSettings": 1,
+    "SpecularStrength": 1.0,
+    "SubsurfaceScatteringAmount": 1.0
+}

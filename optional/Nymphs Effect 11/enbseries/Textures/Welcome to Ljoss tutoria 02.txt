@@ -1,0 +1,26 @@
+Gamma Calibration
+
+
+
+
+A) Adjust your "Gamma correction" settings such that:
+   1) The Skyrim logo is almost invisible
+   2) The Skyrim logo is barely visible
+   3) The Skyrim logo is visible
+   4) The Skyrim Logo is clearly visible
+B) Save your change (Left Panel)
+
+
+C) Set "Ljoss Tutorial Screen" "3" to read configuration instruction
+
+
+
+
+SUMMARY
+0: Disable tutorial
+1: Introduction 
+2: Gamma Calibration (This page)
+3: Ljoss Configuration
+4: Howto Bug Report
+
+NOTE: You can press ² to open the console to disable mouse interaction

@@ -1,0 +1,34 @@
+Ljoss Bug Report
+
+When reporting an issue, please provide the following data:
+Under Statistics (Left panel)
+Game time, WorldSpaceID and locationID
+
+
+
+
+
+Under Weather Panel
+
+
+Wheather index, Current & Outgoing Weather index, Weather transition.
+
+
+
+
+
+
+
+
+
+Set "Ljoss Tutorial Screen" to 0 and save, thank you for reading :)
+Have fun !
+
+SUMMARY
+0: Disable tutorial
+1: Introduction 
+2: Gamma Calibration 
+3: Ljoss Configuration 
+4: Howto Bug Report (This page)
+
+NOTE: You can press ² to open the console to disable mouse interaction

@@ -1,0 +1,22 @@
+Welcome to Ljoss tutorial
+
+I strongly advise you to read every page of this tutorial.
+
+To navigate in the tutorial:
+A) Open the ENB GUI (Shift + Enter by default)
+B) Open the ENBEFFECT.FX Section
+   (Right Panel by default, center panel if you have the weather panel open)
+C) Set "Ljoss Tutorial Screen" "2" to proceed to Gamma Calibration
+D) Don't forget to save after each change
+
+
+
+
+SUMMARY
+0: Disable tutorial
+1: Introduction (This page)
+2: Gamma Calibration
+3: Ljoss Configuration
+4: Howto Bug Report
+
+NOTE: You can press ² to open the console to disable mouse interaction

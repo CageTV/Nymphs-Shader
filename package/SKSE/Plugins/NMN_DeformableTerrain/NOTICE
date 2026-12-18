@@ -1,0 +1,81 @@
+Dynamic_Terrain_Deformation_Skse
+Copyright (c) 2026 NearMidnightNow (also published as Maglarnet / NMN).
+
+Licensed under GNU GPL version 3 only (GPL-3.0-only). See LICENSE.
+
+Community Shaders (GPLv3)
+  https://github.com/community-shaders/skyrim-community-shaders
+  Reference revision: c321154fa4d0b53e904dd756fd31c29cafc1679b
+
+  src/ActorShapes.cpp and src/ActorShapes.h adapt the collision-shape helpers
+  from src/Utils/ActorUtils.cpp and src/Utils/ActorUtils.h. Upstream contributors
+  include Alan Tse, doodlum and Dawntic. NMN's adaptations, present in the
+  September 21, 2026 public snapshot, rename and refactor these helpers.
+
+  src/Hooks.cpp uses render-hook names and call-site references also present
+  in Community Shaders src/Deferred.h and src/Features/TerrainBlending.h.
+  src/Globals.h and src/Globals.cpp use the globals layout and runtime
+  relocation references also present in Community Shaders' globals files.
+  Credit to the Community Shaders contributors for these references.
+
+  The Main_Update call-site/signature reference in src/Hooks.cpp was also
+  verified against Community Shaders src/Hooks.cpp (dev, October 3, 2026).
+  CPU gathering, collision caching and snapshot handoff are NMN implementations.
+
+  These provenance notices were added September 28, 2026.
+
+Bottled Shaders and Open Shaders (GPLv3)
+  https://github.com/InTheBottle/Bottled-Shaders
+  https://github.com/alandtse/open-shaders
+
+  src/TerrainDepthCorrection.h solves the camera-relative position from clip
+  x, y and w, so depth offsets such as Terrain Blending's cannot move it.
+  The approach follows InTheBottle's Snow Deformation in Bottled Shaders,
+  commit 792018ae. Alan Tse, who is porting that feature to Open Shaders
+  (alandtse/open-shaders#1050), proposed it for this plugin in
+  alandtse/open-shaders#1069. The implementation is NMN's; no code from
+  either project is copied. Added November 3, 2026; source corrected
+  November 5, 2026.
+
+Iwillbewarlock / qtuna contributed the blood-decal performance fix (PR #5).
+The box filter in src/BoxFilter.h is adapted from their commit 426747c;
+tools/offline/ClipmapCSBench.cpp is adapted from their PR #2, commit 43b6d0f.
+These adaptations are distributed under GPL-3.0-only.
+The clipmap stamp-group rejection and coverage-overlap optimizations also
+follow ideas proposed by qtuna / Iwillbewarlock in their optimization work.
+
+ApocryphaRealm contributed Dynamic Bloodpool Framework pools on the deformed
+ground (issue #11). The pool checks in src/BloodDecals.cpp and
+src/BloodDecalFilter.h and the EnableBloodPools setting are from their
+Dynamic Terrain Deformation Bloodpool Patch, commit 3569900,
+https://github.com/ApocryphaRealm/DTDBloodpoolPatch
+Copyright (c) 2026 ApocryphaRealm. Distributed under GPL-3.0-only.
+The names of DBF's mesh nodes come from Seb263/SkyrimSE_DynamicBloodpoolFramework;
+no DBF code is included. Added November 4, 2026.
+
+Third-party dependencies remain under their respective licences. This project's
+licence does not replace the licences of those dependencies.
+
+  CommonLibSSE-NG   GPL-3.0-or-later with upstream exceptions; retains MIT portions
+  DirectXTK         MIT     Microsoft
+  fmt               MIT     Victor Zverovich
+  spdlog            MIT     Gabime
+  nlohmann/json     MIT
+  xbyak             BSD-3   Herumi
+  rapidcsv          BSD-3   Kristofer Berggren
+
+Refer to each dependency's distributed licence and copyright notices for its
+complete terms and attributions.
+
+The clipmap stamp-group rejection and coverage-overlap optimizations also
+follow ideas proposed by qtuna / Iwillbewarlock in their optimization work.
+MinHook (extern/minhook) is used for native processing-draw compatibility.
+Copyright (C) 2009-2017 Tsuda Kageyu; distributed under the BSD 2-Clause
+license and component notices preserved in extern/minhook/LICENSE.txt.
+Upstream: https://github.com/TsudaKageyu/minhook
+
+CommonLibSSE-NG 11.0.0 is pinned at 94faaed0c (see the submodule for the full revision).
+Upstream: https://github.com/alandtse/CommonLibSSE-NG
+Copyright notices for Ryan-rsm-McKenzie and other upstream contributors are
+retained in the dependency. Its GNU GPL v3 text, upstream exceptions, original
+MIT notice and hde64 notice are reproduced in dist/licenses/CommonLibSSE-NG/.

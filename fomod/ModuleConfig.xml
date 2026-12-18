@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+  <moduleName>Nymphs Shader</moduleName>
+  <moduleImage path="fomod\images\nymphs-logo.png" showImage="true" showFade="true" height="400"/>
+  <requiredInstallFiles>
+    <folder source="Interface" destination=""/>
+    <folder source="ParticleLights" destination=""/>
+    <folder source="Renderdoc" destination=""/>
+    <folder source="SKSE" destination=""/>
+    <folder source="Shaders" destination=""/>
+    <folder source="Textures" destination=""/>
+    <folder source="meshes" destination=""/>
+    <file source="THIRDPARTY.txt" destination=""/>
+    <file source="TerrainHelper.esp" destination=""/>
+  </requiredInstallFiles>
+  <installSteps order="Explicit">
+    <installStep name="Nymphs Shader Options">
+      <optionalFileGroups order="Explicit">
+        <group name="Optional Add-on" type="SelectAny">
+          <plugins order="Explicit">
+            <plugin name="Nymphs Effect 11">
+              <description>Install the Nymphs Effect 11 ENB preset: enbseries, enbseries.ini, d3dcompiler_43.dll and the Tabula Weather Look Community Shaders presets. Leave this unticked to install only Nymphs Shader, or if you already use another ENB preset.</description>
+              <image path="fomod\screenshot.png"/>
+              <files>
+                <folder source="Nymphs Effect 11" destination=""/>
+              </files>
+              <typeDescriptor>
+                <type name="Optional"/>
+              </typeDescriptor>
+            </plugin>
+          </plugins>
+        </group>
+      </optionalFileGroups>
+    </installStep>
+  </installSteps>
+</config>

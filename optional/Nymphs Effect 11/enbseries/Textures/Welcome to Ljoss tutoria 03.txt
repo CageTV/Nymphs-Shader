@@ -1,0 +1,48 @@
+Ljoss Configuration
+
+This section explain how to configure Ljoss to your liking
+
+Note: For settings that offer separate options for day/night/indoor,
+      change Only the one that applies to your current location and/ir time in game
+      (remembering that Day and Night only affect outdoor cells)
+
+under EFFECT (left panel)
+
+
+Enable Depth of field:
+
+
+Enable Lens Effect (raindrop or frozen camera effect):
+
+
+Under ENBEFFECT.fx (Right or center panel if you display weather panel)
+Use color Brightness to adjust luminosity per location and time:
+
+
+
+Under ENBEFFECTPOSTPASS.fx
+
+
+Use Vibrance to adjust color saturation:
+
+
+
+Enable Letterbox:
+
+
+
+Adjust blur and sharpen
+
+
+
+You can use settings under Color labs to tweak color
+
+
+SUMMARY
+0: Disable tutorial
+1: Introduction 
+2: Gamma Calibration 
+3: Ljoss Configuration (This page)
+4: Howto Bug Report
+
+NOTE: You can press ² to open the console to disable mouse interaction
