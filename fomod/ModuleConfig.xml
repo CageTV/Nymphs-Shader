@@ -28,6 +28,19 @@
                 <type name="Optional"/>
               </typeDescriptor>
             </plugin>
+            <plugin name="AMD FSR 4 Patch (AMD GPUs only)">
+              <description>Install the FSR 4.1.2 patch for supported AMD GPUs. This adds the patched CommunityShaders.dll and the FidelityFX SDK 2.4 DLLs, including amd_fidelityfx_upscaler_dx12.dll. Leave this unticked for NVIDIA and other GPUs. Pick FSR in the Upscaling menu after install. FSR 3.1 stays available as a fallback.</description>
+              <files>
+                <file source="AMD FSR 4 Patch\SKSE\Plugins\CommunityShaders.dll" destination="SKSE\Plugins\CommunityShaders.dll"/>
+                <file source="AMD FSR 4 Patch\Shaders\Upscaling\FidelityFX\amd_fidelityfx_framegeneration_dx12.dll" destination="Shaders\Upscaling\FidelityFX\amd_fidelityfx_framegeneration_dx12.dll"/>
+                <file source="AMD FSR 4 Patch\Shaders\Upscaling\FidelityFX\amd_fidelityfx_loader_dx12.dll" destination="Shaders\Upscaling\FidelityFX\amd_fidelityfx_loader_dx12.dll"/>
+                <file source="AMD FSR 4 Patch\Shaders\Upscaling\FidelityFX\amd_fidelityfx_upscaler_dx12.dll" destination="Shaders\Upscaling\FidelityFX\amd_fidelityfx_upscaler_dx12.dll"/>
+                <file source="AMD FSR 4 Patch\Shaders\Upscaling\FidelityFX\license.md" destination="Shaders\Upscaling\FidelityFX\license.md"/>
+              </files>
+              <typeDescriptor>
+                <type name="Optional"/>
+              </typeDescriptor>
+            </plugin>
           </plugins>
         </group>
       </optionalFileGroups>

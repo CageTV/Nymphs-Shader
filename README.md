@@ -88,7 +88,7 @@ Atmosphere and Fog, CS Editor, Cloud Shadows, Developer Tools, Dynamic Cubemaps,
 
 ## Optional AMD FSR 4 patch
 
-An optional AMD FSR 4.1.2 patch is on the `amd-fsr4-patch` branch. It is not part of `master` or this package. That branch has `FSR4-PORT-README.md` with the one DLL download and the build and install steps.
+The installer has an optional **AMD FSR 4 Patch (AMD GPUs only)** choice. It installs the FSR 4.1.2 patch DLL and the FidelityFX DLLs. Leave it unticked on NVIDIA and other GPUs. Pick **FSR** in the Upscaling menu after install; FSR 3.1 stays as a fallback. The `amd-fsr4-patch` branch has the source and `FSR4-PORT-README.md` with the build steps.
 
 ## Requirements
 

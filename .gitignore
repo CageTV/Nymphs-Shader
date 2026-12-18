@@ -13,3 +13,7 @@ shadertoolsconfig.json
 .claude/settings.local.json
 
 **/__pycache__/
+
+# Optional AMD FSR 4 patch binaries (see optional/AMD FSR 4 Patch/README.md)
+/optional/AMD FSR 4 Patch/SKSE/Plugins/CommunityShaders.dll
+/optional/AMD FSR 4 Patch/Shaders/Upscaling/FidelityFX/*.dll
