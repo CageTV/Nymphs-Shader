@@ -4,7 +4,7 @@
 
 <h1 align="center">Nymphs Shader</h1>
 
-<p align="center">SKSE graphics plugin for Skyrim. A standalone fork of <a href="https://github.com/community-shaders/skyrim-community-shaders">Community Shaders</a>, built on Twisted Shaders 1.1.0; not affiliated with or endorsed by the Community Shaders team.</p>
+<p align="center">SKSE graphics plugin for Skyrim. A standalone fork of <a href="https://github.com/community-shaders/skyrim-community-shaders">Community Shaders</a>; not affiliated with or endorsed by the Community Shaders team.</p>
 
 <p align="center">Includes Dynamic Terrain Deformation 1.3.0.0, the CS Water Mod water shader tuning (caustics and parallax), and the Nymph leaf-green theme and logo.</p>
 
@@ -24,37 +24,57 @@ Nymphs Shader keeps the Community Shaders plugin identity (`CommunityShaders.dll
 - **FOMOD installer**: the AIO package is a FOMOD installer with the Nymph logo and an optional **Nymphs Effect 11** install: ENB preset (`enbseries`, `enbseries.ini`, `d3dcompiler_43.dll`) and the Tabula Weather Look Community Shaders presets.
 - **Terrain Blending message**: when Dynamic Terrain Deformation is present, Terrain Blending is disabled and its message points to the Deformable Terrain page.
 
-### From Twisted Shaders 1.1.0
+### Bundled and fixes
 
 - **Dynamic Terrain Deformation 1.3.0.0 bundled**: `NMN_DeformableTerrain.dll`, its INI with Terrain Blending compatibility, surface data folders, BehaviorDataInjector JSON, and licenses.
-- **Interior character-light fix** in `Lighting.hlsl`: converts the character light color to working space and applies the BRDF scale.
-- **Twisted features**:
-    - **Soft Body 1.1.5**
-    - **Fur Shells 1.1.1**
-    - **Body Fluids 0.15.0** (beta)
-    - **Snow Cover 1.5.2**
-    - **Order Independent Transparency 0.2.0** (beta; port of Community Shaders PR #2564)
-    - **Vanilla Fresnel 1.0.1** (port of Community Shaders PR #2332)
-    - **Cloud Relight 1.2.0**
-    - **Foliage Lighting 1.0.0**
-    - **Footstep Particles 1.3.0**
-    - **LOD Shadows 1.0.1**
-    - **Dynamic Settings 1.0.0**
-    - **VRAM Saver 0.2.0** (beta)
-- **Twisted changes to Community Shaders features**:
-    - **Upscaling**: DLSS-G frame generation.
-    - **Interior Sun**: window shadows and openings, with a window leak fix.
-    - **Skin**: race and sex material files, and fade of curvature spikes at silhouettes.
-    - **Shadows**: four sun shadow cascades and normal-offset bias in light masks.
-    - **Effects11**: weather list and state fixes.
-    - **Water Effects**: commit only valid refraction samples.
-    - **Grass Collision**: removed the collision load probe.
-    - **Shader cache**: keep used store blobs on trim.
-    - **Hair Specular**: fade the self-shadow at distance and estimate far self-shadow.
-    - **Physical Sky**: respect interior activation.
-    - **Snow Cover**: blood pools and foliage snow albedo.
-    - **LOD Shadows**: skip map art and keep interior cascades.
-    - **Order Independent Transparency**: log camera positions by component.
+- **Interior character-light fix**: `Lighting.hlsl` now converts the character light color to working space and applies the BRDF scale.
+
+### More included features
+
+- **Soft Body** — Uses data from Soft Body Physics to bend the body shape. Lighting, shadows and motion vectors follow the bent shape. **Curve Triangles** smooths the outline up close. **Pressed Skin Paleness** lightens the skin where an object presses on it. The feature does nothing without a plugin that sends it data. Other plugins can send data too, through the vertex deformation API (version 1).
+- **Dynamic Settings** — Change 66 game INI graphics settings from the menu while playing, including shadows, LOD, grass, trees, water and decals. Most settings apply right away. Some affect only newly loaded cells. You can save them to your INI files or return to the values the game loaded.
+- **Four sun shadow cascades** — Under Shadows in Dynamic Settings, `iNumSplits` can be set from 1 to 4 while playing. More cascades give sharper near shadows but cost more performance.
+- **VRAM Saver (beta)** — Shrinks render targets that the game creates but never draws to. It also unloads buffered cells when video memory gets low. **Reserve (MiB)** sets the amount of memory to keep free.
+- **Body Fluids (beta, adult content)** — Fluid for OStim scenes that flies, lands, runs down skin and stays in place while the body moves. It can also land on clothing, furniture and the ground. You can change the amount, thickness and look. **Hide OCum Ascended's Fluids** stops most effects from both mods from overlapping.
+
+#### Changes to existing features
+
+- **Advanced Skin** — Skin settings can be saved for a whole race, a sex, or both with **Save as a race and sex file...** in the Skin Editor. These files also work with OSkin NG skin packs. The texture browser now lists textures packed in BSAs. The thin dark line at the edge of bodies is also fixed.
+- **Light Limit Fix** — **Shadow Normal Offset** removes striped and blocky shadows on curved surfaces such as bodies.
+- **Hair Specular** — Distant hair no longer changes color when the camera moves.
+- **Subsurface Scattering** — Uses a fixed sample pattern, so skin shimmers less while moving.
+- **Screen Space GI** — Less noise on skin and other smooth surfaces while moving.
+
+#### From Bottled Shaders
+
+These features come from Bottled Shaders, a Community Shaders fork by InTheBottle, and were adapted to work here.
+
+- **Footstep Particles** — Footsteps kick up dust, dirt, snow and puddle splashes based on the ground. Works for the player, NPCs and creatures. Also adds visible breath in snowy weather and on snow. Puddle splashes use Wetness Effects. By InTheBottle.
+- **Landscape seams** — Ground textures blend better where two terrain pieces with different textures meet. By InTheBottle (1, 2).
+- **Water refraction fix** — Fixes incorrect shading where refraction picks up something in front of the water. By InTheBottle, from an Open Shaders fix.
+- **Fur Shells** — Draws layered fur on armor, clothing and creatures that have shell textures (`_shell.dds`), so the meshes do not need their own fur layers. Works on any body shape and on soft bodies, and the fur moves with the wearer. You can change length, density and droop for all fur or for a single texture. **Hide Fur Under Clothing** stops fur from poking through, and **Show Overlays On Fur** shows RaceMenu overlays on the fur. Originally by InTheBottle; Open Shaders version by Alan Tse.
+
+#### From Open Shaders
+
+These features come from Open Shaders, another Community Shaders fork, and were adapted to work here.
+
+- **DLSS Frame Generation** — Turn on **Use NVIDIA DLSS-G** in Upscaling to use it instead of AMD FSR, which is still the default. Needs an NVIDIA GPU that supports it. Multi Frame Generation is also available on GPUs that support it. By Alan Tse, with Dynamic Multi-Frame Generation and preset selection by StopTryhardng.
+- **LOD Shadows** — Sun and moon shadows from terrain, distant objects and trees. Off by default. By Dlizzio.
+- **Snow Cover** — Seasonal snow that builds up in snowy weather and melts near fires, with seasonal grass and tree colors. Can also make snowy ground count as freezing in Survival Mode. Off by default. Originally by ThePagi and Exist; fire melting by InTheBottle; Open Shaders version by Dlizzio.
+- **Cloud Relight** — Lights the vanilla clouds with the sun or moon, with cloud self-shadowing and silver linings. Off by default, and not used while Physical Sky is on. By Dlizzio.
+- **Foliage Lighting** — Lets light pass through tree leaves and grass, with separate controls for ambient light on trees. Off by default. By kevdevrev.
+- **Grass Collision** — Grass bends, flattens and springs back, with a setting for each. Based on the grass collision by kevdevrev.
+- **Shader cache tools** — Changing which features load no longer throws away your old shader cache. **Restore Previous Cache** brings it back. **Clear Active Shaders** recompiles only what the current scene uses. By Alan Tse (1, 2, 3).
+- **Physical Sky in interiors** — **Force Enable All Interior Cells** now only draws the sky and no longer adds sunlight to interiors that should not have it. By Dlizzio.
+- **Tree Wind** — Fixes stutter when distant trees are drawn for the first time. By Dlizzio.
+- **Interior Sun windows** — Sunlight in interiors comes through windows and casts their shadows. Windows need a mapping file, and none is included. **Detect Physical Openings** finds roof gaps and other openings without one, and is off by default. By SkrubbySkrubInAShrub, based on work by Dlizzio and Alan Tse in Open Shaders.
+
+#### From open pull requests
+
+These changes were submitted to Community Shaders but are not in it yet.
+
+- **Order Independent Transparency (beta)** — Blends overlapping transparent surfaces such as hair, water, glass and smoke in the right order. There are three methods to choose from, from fast to slow. By ArcEarth, and includes code from Intel.
+- **Vanilla Fresnel** — Gives vanilla and complex materials reflections from their surroundings. Optional settings replace the vanilla specular with GGX and turn static cubemaps into dynamic ones. By Jiaye.
 
 ### Community Shaders features in the base
 
