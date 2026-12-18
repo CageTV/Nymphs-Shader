@@ -13,6 +13,8 @@
 #include "Features/ExtendedMaterials.h"
 #include "Features/ExtendedTranslucency.h"
 #include "Features/GrassLighting.h"
+#include "Features/EyeShading.h"
+#include "Features/HairBacklighting.h"
 #include "Features/HairSpecular.h"
 #include "Features/IBL.h"
 #include "Features/LODBlending.h"
@@ -88,5 +90,7 @@ std::pair<unsigned char*, size_t> GetFeatureBufferData(bool a_inWorld)
 		globals::features::bodyFluids.GetCommonBufferData(),
 		globals::features::foliageLighting.GetCommonBufferData(),
 		globals::features::cloudRelight.GetCommonBufferData(),
+		globals::features::hairBacklighting.settings,
+		globals::features::eyeShading.GetCommonBufferData(),
 		globals::features::snowCover.GetCommonBufferData(a_inWorld));
 }

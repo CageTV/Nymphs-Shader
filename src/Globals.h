@@ -61,6 +61,11 @@ struct LODShadows;
 struct FootstepParticles;
 struct SnowCover;
 struct FurShells;
+struct Rainbows;
+struct HeatHaze;
+struct ProceduralLightning;
+struct HairBacklighting;
+struct EyeShading;
 
 class State;
 class Deferred;
@@ -179,6 +184,11 @@ namespace globals
 		extern FootstepParticles footstepParticles;
 		extern SnowCover snowCover;
 		extern FurShells furShells;
+		extern Rainbows rainbows;
+		extern HeatHaze heatHaze;
+		extern ProceduralLightning proceduralLightning;
+		extern HairBacklighting hairBacklighting;
+		extern EyeShading eyeShading;
 
 	}
 

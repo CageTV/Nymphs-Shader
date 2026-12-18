@@ -202,6 +202,7 @@ NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(
 	SmartClearShaderCacheDefault,
 	ShowPerformanceOverlay,
 	AutoHideFeatureList,
+	PerformanceMode,
 	ReduceUIAnimations,
 	AnimationSpeed,
 	FeatureListSort,

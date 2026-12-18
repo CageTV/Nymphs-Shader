@@ -23,6 +23,7 @@ Nymphs Shader keeps the Community Shaders plugin identity (`CommunityShaders.dll
 - **Interior brightness reduction**: the Post Processing composite pass runs in interiors and multiplies the image by 0.65 (35% darker). UI and exteriors do not change.
 - **FOMOD installer**: the AIO package is a FOMOD installer with the Nymph logo and an optional **Nymphs Effect 11** install: ENB preset (`enbseries`, `enbseries.ini`, `d3dcompiler_43.dll`) and the Tabula Weather Look Community Shaders presets.
 - **Terrain Blending message**: when Dynamic Terrain Deformation is present, Terrain Blending is disabled and its message points to the Deformable Terrain page.
+- **Performance Mode**: a Low / Medium / High selector on the Home tab sets a global quality level for the heavier features: Upscaling, Screen Space GI, Screen Space Shadows, Volumetric Lighting, Grass Collision, Wetness Effects, Fur Shells and Footstep Particles. You can still change any feature's settings after you pick a level. Press Save to keep the settings.
 
 ### Bundled and fixes
 
@@ -53,6 +54,11 @@ These features come from Bottled Shaders, a Community Shaders fork by InTheBottl
 - **Landscape seams** — Ground textures blend better where two terrain pieces with different textures meet. By InTheBottle (1, 2).
 - **Water refraction fix** — Fixes incorrect shading where refraction picks up something in front of the water. By InTheBottle, from an Open Shaders fix.
 - **Fur Shells** — Draws layered fur on armor, clothing and creatures that have shell textures (`_shell.dds`), so the meshes do not need their own fur layers. Works on any body shape and on soft bodies, and the fur moves with the wearer. You can change length, density and droop for all fur or for a single texture. **Hide Fur Under Clothing** stops fur from poking through, and **Show Overlays On Fur** shows RaceMenu overlays on the fur. Originally by InTheBottle; Open Shaders version by Alan Tse.
+- **Rainbows** — Draws rainbows in passing showers when the sun breaks through, opposite the sun. Includes primary and secondary bows, ice halos and moon dogs, sun and moon pillars, and light pillars over town lights and fires on cold nights. Off by default. By InTheBottle.
+- **Heat Haze** — Shimmers the air above campfires, hearths, braziers and forges. It finds fires in the world automatically and bends only what is behind the hot air. Costs nothing while no fire is on screen. By InTheBottle.
+- **Procedural Lightning** — Draws branching lightning bolts during thunderstorms, timed to the game's lightning flashes and thunder. Each strike has a new shape with forks, a leader, a return stroke and re-strike flicker. Bolts hide behind mountains and buildings, soften in fog, light the clouds and can light the ground and buildings from the bolt's side. Costs nothing between strikes. By InTheBottle.
+- **Hair Backlighting** — Lets bright light shine through hair strands. The glow follows fine edges and loose strands, takes on the hair color, works with any light source and is dimmed where the head blocks the light. By InTheBottle.
+- **Eye Shading** — Shades eyes as a glossy cornea over a recessed iris. Adds sharp cornea highlights, iris parallax that shifts with the viewing angle and lid occlusion on the sclera. By InTheBottle.
 
 #### From Open Shaders
 

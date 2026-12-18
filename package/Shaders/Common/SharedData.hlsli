@@ -709,6 +709,35 @@ namespace SharedData
 		float3 celestialLightWeights;
 	};
 
+	// Mirrors HairBacklighting::Settings.
+	struct HairBacklightingSettings
+	{
+		uint Enable;
+		float Strength;
+		float ScatterWidth;
+		float EdgeFalloff;
+
+		float InteriorGlow;
+		float Absorption;
+		float DarkBoost;
+		float DarkThreshold;
+
+		float HeadOcclusion;
+		uint pad[3];
+	};
+
+	// Mirrors EyeShading::PerFrame.
+	struct EyeShadingSettings
+	{
+		float CorneaRoughness;
+		float CorneaReflectance;
+		float IrisDepth;
+		float ScleraOcclusion;
+
+		uint Enabled;
+		uint pad[3];
+	};
+
 #if defined(SNOW_COVER) && defined(PSHADER)
 	// Mirrors SnowCover::PerFrame.
 	struct SnowCoverSettings
@@ -803,6 +832,8 @@ namespace SharedData
 		BodyFluidsSettings bodyFluidsSettings;
 		FoliageLightingSettings foliageLightingSettings;
 		CloudRelightSettings cloudRelightSettings;
+		HairBacklightingSettings hairBacklightingSettings;
+		EyeShadingSettings eyeShadingSettings;
 #if defined(SNOW_COVER) && defined(PSHADER)
 		SnowCoverSettings snowCoverSettings;
 #endif

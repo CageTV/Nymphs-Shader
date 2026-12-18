@@ -1008,6 +1008,9 @@ float3 GetWorldMapBaseColor(float3 sampledBaseColor, float3 workingBaseColor, fl
 #	endif
 
 #	include "Common/LightingCommon.hlsli"
+#if defined(EYE_SHADING)
+#	include "EyeShading/EyeShading.hlsli"
+#endif
 
 #	if defined(WATER_EFFECTS)
 #		include "WaterEffects/WaterCaustics.hlsli"
@@ -1763,6 +1766,11 @@ EARLY_DEPTH_STENCIL PS_OUTPUT main(PS_INPUT input, bool frontFace : SV_IsFrontFa
 #	else
 	diffuseUv = uv;
 #	endif  // SPARKLE
+
+#if defined(EYE_SHADING)
+	if (SharedData::eyeShadingSettings.Enabled != 0 && IsEyeMaterial())
+		diffuseUv = EyeShading::GetIrisUV(diffuseUv, viewDirection, tbnTr);
+#endif
 
 	float4 baseColor = 0;
 	float4 normal = 0;
@@ -2713,6 +2721,15 @@ EARLY_DEPTH_STENCIL PS_OUTPUT main(PS_INPUT input, bool frontFace : SV_IsFrontFa
 	}
 
 #	endif  // defined (ENVMAP) || defined (MULTI_LAYER_PARALLAX) || defined(EYE)
+
+#if defined(EYE_SHADING)
+	if (SharedData::eyeShadingSettings.Enabled != 0 && IsEyeMaterial()) {
+		EyeShading::ApplyCornea(material);
+#		if defined(DYNAMIC_CUBEMAPS)
+		envColor = 0.0;
+#		endif
+	}
+#endif
 
 	float porosity = 1.0;
 
@@ -3834,6 +3851,14 @@ EARLY_DEPTH_STENCIL PS_OUTPUT main(PS_INPUT input, bool frontFace : SV_IsFrontFa
 #		else
 		color.xyz += indirectLobeWeights.specular * directionalAmbientColor;
 #		endif
+
+#if defined(EYE_SHADING)
+	if (SharedData::eyeShadingSettings.Enabled != 0 && IsEyeMaterial()) {
+		const float eyeOcclusion = EyeShading::GetLidOcclusion(uvOriginal);
+		color.xyz = ColorManagement::SceneColor::ScaleByLinear(color.xyz, eyeOcclusion);
+		specularColor *= eyeOcclusion;
+	}
+#endif
 
 	color.xyz = ColorManagement::LinearToScene(color.xyz);
 #		if defined(PHYSICAL_SKY)

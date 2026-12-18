@@ -37,6 +37,7 @@
 #include "Presets/UnifiedPresetCatalog.h"
 #include "ShaderCache.h"
 #include "State.h"
+#include "Utils/PerformancePresets.h"
 #include "Utils/UIAnim.h"
 #include "Utils/UISurface.h"
 
@@ -674,6 +675,58 @@ namespace
 		}
 	}
 
+	/** @brief Global Low/Medium/High performance profile applied to the heavier features. */
+	void RenderPerformanceCard()
+	{
+		Card card("##HomePerformance", Icons::TI(MenuIcons::kProfiling), T("menu.home.performance_title", "Performance Mode"));
+
+		auto& settings = globals::menu->GetSettings();
+		Util::Text::WrappedDisabled("%s", T("menu.home.performance_hint",
+			"Sets a global quality level for the heavier features. You can still change any feature's settings after."));
+
+		struct Option
+		{
+			int level;
+			const char* key;
+			const char* fallback;
+			const char* tooltipKey;
+			const char* tooltipFallback;
+		};
+		constexpr std::array<Option, 3> options = { {
+			{ PerformancePresets::kLow, "menu.home.performance_low", "Low", "menu.home.performance_low_tooltip",
+				"Turns off Screen Space GI, Screen Space Shadows, Volumetric Lighting, Grass Collision, Wetness Effects, Fur Shells and Footstep Particles. Sets Upscaling to Performance." },
+			{ PerformancePresets::kMedium, "menu.home.performance_medium", "Medium", "menu.home.performance_medium_tooltip",
+				"Keeps the features on at reduced quality and cost. Sets Upscaling to Balanced." },
+			{ PerformancePresets::kHigh, "menu.home.performance_high", "High", "menu.home.performance_high_tooltip",
+				"Full quality for the heavy features. Sets Upscaling to Quality." },
+		} };
+
+		BeginActions();
+		const float avail = ImGui::GetContentRegionAvail().x;
+		const float spacing = ImGui::GetStyle().ItemSpacing.x;
+		const float width = std::max(1.0f, (avail - spacing * 2.0f) / 3.0f);
+		const ImVec4 accent = Util::Colors::GetAccent();
+		for (size_t i = 0; i < options.size(); ++i) {
+			const auto& option = options[i];
+			const bool active = settings.PerformanceMode == option.level;
+			if (i > 0)
+				ImGui::SameLine();
+			if (active) {
+				ImGui::PushStyleColor(ImGuiCol_Button, accent);
+				ImGui::PushStyleColor(ImGuiCol_ButtonHovered, accent);
+				ImGui::PushStyleColor(ImGuiCol_ButtonActive, accent);
+			}
+			if (ImGui::Button(T(option.key, option.fallback), ImVec2(width, 0.0f))) {
+				settings.PerformanceMode = option.level;
+				PerformancePresets::Apply(option.level);
+			}
+			if (active)
+				ImGui::PopStyleColor(3);
+			if (ImGui::IsItemHovered())
+				Util::AddTooltip(T(option.tooltipKey, option.tooltipFallback));
+		}
+	}
+
 	/// Height of the pinned bottom strip as measured last frame, so the card area above leaves exactly that much.
 	float g_stripHeight = 0.0f;
 
@@ -856,7 +909,7 @@ void HomePageRenderer::RenderHomePage()
 	const float charWidth = ImGui::CalcTextSize("0").x;
 	const int columns = ImGui::GetContentRegionAvail().x >= Constants::HOME_TWO_COLUMN_MIN_CHARS * charWidth ? 2 : 1;
 	if (ImGui::BeginTable("##HomeGrid", columns, ImGuiTableFlags_SizingStretchSame)) {
-		constexpr std::array<void (*)(), 4> cards = { &RenderPresetCard, &RenderSceneCard, &RenderShadersCard, &RenderQuickAccessCard };
+		constexpr std::array<void (*)(), 5> cards = { &RenderPresetCard, &RenderPerformanceCard, &RenderSceneCard, &RenderShadersCard, &RenderQuickAccessCard };
 		for (auto* card : cards) {
 			ImGui::TableNextColumn();
 			card();

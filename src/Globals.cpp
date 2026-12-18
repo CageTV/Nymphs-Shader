@@ -16,6 +16,11 @@
 #include "Features/ExtendedTranslucency.h"
 #include "Features/FootstepParticles.h"
 #include "Features/FurShells.h"
+#include "Features/EyeShading.h"
+#include "Features/HairBacklighting.h"
+#include "Features/HeatHaze.h"
+#include "Features/ProceduralLightning.h"
+#include "Features/Rainbows.h"
 #include "Features/GrassCollision.h"
 #include "Features/GrassLighting.h"
 #include "Features/GrassOptimizations.h"
@@ -144,6 +149,11 @@ namespace globals
 		FootstepParticles footstepParticles{};
 		SnowCover snowCover{};
 		FurShells furShells{};
+		Rainbows rainbows{};
+		HeatHaze heatHaze{};
+		ProceduralLightning proceduralLightning{};
+		HairBacklighting hairBacklighting{};
+		EyeShading eyeShading{};
 
 		namespace llf
 		{

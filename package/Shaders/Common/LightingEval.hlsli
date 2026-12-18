@@ -14,6 +14,9 @@
 #if defined(WETNESS_EFFECTS)
 #	include "WetnessEffects/WetnessEffects.hlsli"
 #endif
+#if defined(HAIR_BACKLIGHTING)
+#	include "HairBacklighting/HairBacklighting.hlsli"
+#endif
 
 #if defined(TRUE_PBR)
 DirectContext CreateDirectLightingContext(float3 worldNormal, float3 coatWorldNormal, float3 vertexNormal, float3 viewDir, float3 coatViewDir, float3 lightDir, float3 coatLightDir, float3 lightColor, float detailedShadow, float softShadow)
@@ -160,10 +163,16 @@ void EvaluateLighting(DirectContext context, MaterialProperties material,
 	lightingOutput.diffuse = LightDisk::DiffuseCosine(dot(context.worldNormal, lightDir), context.lightDisk) * fluidLight * Color::BRDFScale;
 #elif defined(TRUE_PBR)
 	PBR::GetDirectLightInput(lightingOutput, context, material, tbnTr, uv);
+#	if defined(HAIR_BACKLIGHTING)
+	HairBacklighting::AddDirectLight(lightingOutput, context, tbnTr[2], material.BaseColor);
+#	endif
 #elif defined(LIGHTING)
 #	if defined(CS_HAIR_SHADING)
 	if (SharedData::hairSpecularSettings.Enabled) {
 		Hair::GetHairDirectLight(lightingOutput, context, material, tbnTr, uv);
+#		if defined(HAIR_BACKLIGHTING)
+		HairBacklighting::AddDirectLight(lightingOutput, context, tbnTr[2], material.BaseColor);
+#		endif
 		return;
 	}
 #	endif
@@ -181,6 +190,15 @@ void EvaluateLighting(DirectContext context, MaterialProperties material,
 	const float NdotL = dot(context.worldNormal, context.lightDir);
 	float3 diffuseLightColor = context.lightColor * context.detailedShadow;
 	lightingOutput.diffuse = (LightDisk::DiffuseCosine(NdotL, context.lightDisk) * diffuseLightColor + EvaluateSoftLighting(context, material, NdotL)) * Color::BRDFScale;
+#	if defined(HAIR_BACKLIGHTING)
+	HairBacklighting::AddDirectLight(lightingOutput, context, tbnTr[2], material.BaseColor);
+#	endif
+#	if defined(EYE_SHADING)
+	if (SharedData::eyeShadingSettings.Enabled != 0 && IsEyeMaterial()) {
+		lightingOutput.specular = diffuseLightColor * MicrofacetSpecular(context, material.F0, material.Roughness) * Color::PBRLightingCompensation * Color::PBRLightingScale;
+		return;
+	}
+#	endif
 #	if defined(TREE_ANIM)
 	[branch] if (SharedData::foliageLightingSettings.EnableFoliageScattering != 0)
 	{

@@ -466,6 +466,7 @@ public:
 		bool SkipClearCacheConfirmation = false;                                                                             // Skip confirmation dialog when clearing shader cache
 		bool ShowPerformanceOverlay = false;                                                                                 // Performance overlay window shown
 		bool AutoHideFeatureList = false;                                                                                    // Auto-hide left feature list panel, show on hover
+		int PerformanceMode = -1;                                                                                            // Home tab performance profile (-1 custom, 0 Low, 1 Medium, 2 High)
 		float AnimationSpeed = 1.0f;                                                                                         // Menu animation speed multiplier (Util::Anim::Speed clamps it to the supported range)
 		bool ReduceUIAnimations = false;                                                                                     // Snap menu animations (hover fades, slides, expanding search) instead of easing
 		std::uint32_t FeatureListFilter = 0;                                                                                 // Feature list filters (FeatureListFilter bits); read in Load, unknown bits dropped
