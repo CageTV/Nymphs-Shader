@@ -1767,7 +1767,7 @@ EARLY_DEPTH_STENCIL PS_OUTPUT main(PS_INPUT input, bool frontFace : SV_IsFrontFa
 	diffuseUv = uv;
 #	endif  // SPARKLE
 
-#if defined(EYE_SHADING)
+#if defined(EYE_SHADING) && (defined(SKINNED) || !defined(MODELSPACENORMALS))
 	if (SharedData::eyeShadingSettings.Enabled != 0 && IsEyeMaterial())
 		diffuseUv = EyeShading::GetIrisUV(diffuseUv, viewDirection, tbnTr);
 #endif
