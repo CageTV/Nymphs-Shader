@@ -6,7 +6,7 @@
 
 <p align="center">SKSE graphics plugin for Skyrim. A standalone fork of <a href="https://github.com/community-shaders/skyrim-community-shaders">Community Shaders</a>; not affiliated with or endorsed by the Community Shaders team.</p>
 
-<p align="center">Includes Dynamic Terrain Deformation 1.3.0.0, the CS Water Mod water shader tuning (caustics and parallax), and the Nymph leaf-green theme and logo.</p>
+<p align="center">Includes Terrain Physics 1.3.0.0, the CS Water Mod water shader tuning (caustics and parallax), and the Nymph leaf-green theme and logo.</p>
 
 <p align="center">Upstream <a href="https://github.com/community-shaders/skyrim-community-shaders">Community Shaders</a>: <a href="https://www.nexusmods.com/skyrimspecialedition/mods/86492"><b>Nexus</b></a> &nbsp;·&nbsp; <a href="https://discord.gg/nkrQybAsyy"><b>Discord</b></a> &nbsp;·&nbsp; <a href="./COPYING.txt"><b>License</b></a></p>
 
@@ -17,17 +17,17 @@ Nymphs Shader keeps the Community Shaders plugin identity (`CommunityShaders.dll
 ### Added in Nymphs Shader
 
 - **Nymphs branding**: visible name `Nymphs Shader`, log `NymphsShader.log`, default theme **Nymphs Green**, light theme **Nymphs Light**, Nymph logo and monochrome logo, centered menu watermark logo, Nymphs Discord banner, and Nymphs links (Discord, website, GitHub page, Nexus). Translations for all 10 languages are updated.
-- **Deformable Terrain settings page**: a new shader menu page under Landscape & Textures. It edits `NMN_DeformableTerrain.ini` directly and applies changes live through DTD live reload. It has nine sections: Terrain Deformation, Snow, Snow on Roads, Snow Sparkle, Magic/Shouts/Explosions, Objects, Heat Sources, Weather, and Blood on Snow. It also has **Reload from INI** and **Reset to Defaults** buttons. The page appears only when `NMN_DeformableTerrain.dll` and its INI file exist.
+- **Terrain Physics**: a shader menu page under Landscape & Textures for the terrain physics that ships with Nymphs Shader (deep snow, footprints, impacts, heat melting and weather). It edits `TerrainPhysics.ini` directly and applies changes live while live reload is on. It has nine sections: Terrain Deformation, Snow, Snow on Roads, Snow Sparkle, Magic/Shouts/Explosions, Objects, Heat Sources, Weather, and Blood on Snow. It also has **Reload from INI** and **Reset to Defaults** buttons. The page appears only when `TerrainPhysics.dll` and its INI file exist.
 - **Nymphs water shader tuning** from CS Water Mod 1.5.3: caustics ×6.0 and parallax 30 / 24 / 120 in `WaterCaustics.hlsli` and `WaterParallax.hlsli`.
 - **Sun glare facing gate** in Sky Sync: sun glare fades out when the character faces away from the sun, ramps in when facing toward it, and stays on when the sun is overhead.
-- **Interior brightness reduction**: the Post Processing composite pass runs in interiors and multiplies the image by 0.65 (35% darker). UI and exteriors do not change.
+- **Interior Brightness**: a slider under Post Processing, Histogram Auto Exposure. It multiplies the image in interiors only. The default is 0.65 (about 35% darker), 1.00 leaves interiors unchanged, and values above 1 brighten them. UI and exteriors do not change.
 - **FOMOD installer**: the AIO package is a FOMOD installer with the Nymph logo and an optional **Nymphs Effect 11** install: ENB preset (`enbseries`, `enbseries.ini`, `d3dcompiler_43.dll`) and the Tabula Weather Look Community Shaders presets.
-- **Terrain Blending message**: when Dynamic Terrain Deformation is present, Terrain Blending is disabled and its message points to the Deformable Terrain page.
+- **Terrain Blending message**: when Terrain Physics is present, Terrain Blending is disabled and its message points to the Terrain Physics page.
 - **Performance Mode**: a Low / Medium / High selector on the Home tab sets a global quality level for the heavier features: Upscaling, Screen Space GI, Screen Space Shadows, Volumetric Lighting, Grass Collision, Wetness Effects, Fur Shells and Footstep Particles. You can still change any feature's settings after you pick a level. Press Save to keep the settings.
 
 ### Bundled and fixes
 
-- **Dynamic Terrain Deformation 1.3.0.0 bundled**: `NMN_DeformableTerrain.dll`, its INI with Terrain Blending compatibility, surface data folders, BehaviorDataInjector JSON, and licenses.
+- **Terrain Physics 1.3.0.0 bundled**: `TerrainPhysics.dll`, its INI with Terrain Blending compatibility, surface data folders, BehaviorDataInjector JSON, and licenses. Terrain Physics is a renamed derivative of Dynamic_Terrain_Deformation_Skse by NearMidnightNow (GPL-3.0-only); the full notice ships in `SKSE/Plugins/TerrainPhysics/NOTICE`. Source: https://github.com/CageTV/Terrain-Physics
 - **Interior character-light fix**: `Lighting.hlsl` now converts the character light color to working space and applies the BRDF scale.
 
 ### More included features

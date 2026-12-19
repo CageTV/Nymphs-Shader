@@ -1,5 +1,5 @@
 =======================
-NMN_DeformableTerrain
+TerrainPhysics
 =======================
 
 
@@ -14,13 +14,13 @@ Skyrim material system sets which material the ground is (snow, dirt, stone) but
 ========
 Main ini
 -----------------------------------------------------------------------------------
-SKSE/Plugins/NMN_DeformableTerrain.ini
+SKSE/Plugins/TerrainPhysics.ini
 
 Here you can tweak base settings that will have major impact how mod works in game
 -----------------------------------------------------------------------------------
 Surface.ini
 
-SKSE/Plugins/NMN_DeformableTerrain/
+SKSE/Plugins/TerrainPhysics/
 - 01A1NMN_base/Surfaces.ini..........shipped defaults
 - Northern Roads/Surfaces.ini........one folder per mod
 - Your Mod Name/Surfaces.ini
@@ -131,7 +131,7 @@ Make a folder named after your mod and place a Surfaces.ini in it,
 listing only your own textures with settings you want.
 
 Full path is 
-SKSE/Plugins/NMN_DeformableTerrain/Your Mod Name/Surfaces.ini
+SKSE/Plugins/TerrainPhysics/Your Mod Name/Surfaces.ini
 
 Don't edit 01A1NMN_base — it's overwritten on update, and your changes would fight anyone else's.
 
@@ -142,6 +142,6 @@ you have an option to ship a preset, you have made increadible looking snow trai
 
 Same thing as 2. but under 
 
-SKSE/Plugins/NMN_DeformableTerrain/Patches/YourPatcheName/Surfaces.ini
+SKSE/Plugins/TerrainPhysics/Patches/YourPatcheName/Surfaces.ini
 
 Patches load last, so this is how you can apply a preset values without touching anyones files.

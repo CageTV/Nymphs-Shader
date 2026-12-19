@@ -50,7 +50,7 @@
 #include "Features/SnowCover.h"
 #include "Features/SoftBody.h"
 #include "Features/SubsurfaceScattering.h"
-#include "Features/DeformableTerrain.h"
+#include "Features/TerrainPhysics.h"
 #include "Features/TerrainBlending.h"
 #include "Features/TerrainHelper.h"
 #include "Features/TerrainShadows.h"
@@ -281,7 +281,7 @@ const std::vector<Feature*>& Feature::GetFeatureList()
 		&globals::features::skylighting,
 		&globals::features::skySync,
 		&globals::features::terrainBlending,
-		&globals::features::deformableTerrain,
+		&globals::features::terrainPhysics,
 		&globals::features::terrainHelper,
 		&globals::features::vanillaFresnel,
 		&globals::features::volumetricLighting,

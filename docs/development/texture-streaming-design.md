@@ -2,7 +2,7 @@
 
 Status: closed, 2026-11-30. The owner decided to leave texture streaming to SPS; nothing is
 implemented and nothing is planned. Kept as the record of why. No game launch was used; the game-side
-figures come from the logs of the session that was running on `C:\Twisted Skyrim` at the time.
+figures come from the logs of the test session that was running at the time.
 
 ## Recommendation
 
@@ -186,5 +186,5 @@ figure in the same scene.
 - SE 1.5.97 loader address: needs Ghidra or a 1.5.97 executable.
 - AE 1.6.1170 and GOG 1.6.1179: the ID resolves but was not checked against code.
 - Coexistence: with SPS and Faster Textures enabled the feature must stay off, so it cannot be
-  tested on `C:\Twisted Skyrim` without disabling both.
+  tested on the test profile without disabling both.
 - Owner decision: whether a third streamer is wanted at all.

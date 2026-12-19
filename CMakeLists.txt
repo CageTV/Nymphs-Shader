@@ -36,7 +36,7 @@ set(PLUGIN_LOG_NAME "NymphsShader")
 set(PLUGIN_ARCHIVE_NAME "NymphsShader")
 # Nymphs Shader release version. PROJECT_VERSION stays the Community Shaders
 # base it is built on: the SKSE plugin version, config upgrades, shader caches and preset checks use it.
-set(PLUGIN_RELEASE_VERSION "1.0.0")
+set(PLUGIN_RELEASE_VERSION "1.0.1")
 
 list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 

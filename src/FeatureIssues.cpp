@@ -48,6 +48,9 @@ namespace FeatureIssues
 
 	static FeatureLookupCache s_featureLookupCache;
 
+	// Feature INIs left behind by a renamed feature. They are harmless, so they are skipped instead of reported.
+	static const std::set<std::string> s_renamedFeatureInis = { "DeformableTerrain" };  // now TerrainPhysics
+
 	// Known obsolete features data
 	static const std::map<std::string, FeatureIssueInfo> s_obsoleteFeatureData = {
 		{ "ComplexParallaxMaterials", { .shortName = "ComplexParallaxMaterials",
@@ -879,6 +882,12 @@ namespace FeatureIssues
 			for (const auto& entry : std::filesystem::directory_iterator(featuresPath)) {
 				if (entry.is_regular_file() && entry.path().extension() == ".ini") {
 					std::string featureName = entry.path().stem().string();
+
+					// A renamed feature leaves its old INI behind; it is not a problem, so do not report it.
+					if (s_renamedFeatureInis.contains(featureName)) {
+						logger::info("Ignoring INI of renamed feature: {}", featureName);
+						continue;
+					}
 
 					// Skip if this feature is in the active list (it will be processed normally)
 					if (activeFeatureNames.find(featureName) != activeFeatureNames.end()) {

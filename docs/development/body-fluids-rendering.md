@@ -58,8 +58,6 @@ The position and previous-position atlases can consume 32 MiB per active film. T
 
 The fixture does not execute the game's TAA, upscaler, translucent materials, or final post-processing stack. An in-game capture should exercise a fixed camera first, then actor motion through an atlas seam, camera motion, and a repeat at a reduced internal resolution. Check the diagnostic depth and normals before comparing the beauty result. The existing atlas motion approximation and one-layer deferred volume path remain limitations. Raised strands need the deferred G-buffer, while the skin film supports both deferred and forward lighting.
 
-The staged update is `build/BodyFluidsAudit/Twisted Shaders - Body Fluids Audit.zip`. Its DLL, shaders and English diagnostics strings belong in the same installation. At validation time, the Default profile loaded its DLL from the higher-priority `Twisted Shaders - Fur Shells Fix` override. The deployment guard left the live profile untouched, and the archive manifest records the hashes of the complete audit update.
-
 ## Trail and optical follow-up
 
 The optical reference first exposed thickness banding, opacity variation, and isolated glints. Its inputs are analytic. The standard fixture uses fixed particle positions with the production indexed vertex shader. Captures used an unchanged camera and light rig on the curved surface, sphere and inclined plate. The [fixture runner](../../tools/body-fluids-fixture/README.md) describes the raw buffers and capture commands.

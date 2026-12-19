@@ -1,4 +1,4 @@
-#include "DeformableTerrain.h"
+#include "TerrainPhysics.h"
 
 #include "../I18n/I18n.h"
 #include "Utils/UI.h"
@@ -13,12 +13,12 @@
 #include <utility>
 #include <vector>
 
-#define I18N_KEY_PREFIX "feature.deformable_terrain."
+#define I18N_KEY_PREFIX "feature.terrain_physics."
 
 namespace
 {
-	constexpr const char* kDTDDllPath = "Data/SKSE/Plugins/NMN_DeformableTerrain.dll";
-	constexpr const char* kDTDIniPath = "Data/SKSE/Plugins/NMN_DeformableTerrain.ini";
+	constexpr const char* kTerrainPhysicsDllPath = "Data/SKSE/Plugins/TerrainPhysics.dll";
+	constexpr const char* kTerrainPhysicsIniPath = "Data/SKSE/Plugins/TerrainPhysics.ini";
 
 	std::string_view TrimView(std::string_view a_text)
 	{
@@ -77,38 +77,38 @@ namespace
 	}
 }
 
-void DeformableTerrain::RefreshAvailability() const
+void TerrainPhysics::RefreshAvailability() const
 {
 	if (availabilityChecked)
 		return;
 	availabilityChecked = true;
 
 	std::error_code ec;
-	if (!std::filesystem::exists(kDTDDllPath, ec))
-		unavailableMessage = "Dynamic Terrain Deformation (NMN_DeformableTerrain.dll) is not installed. This page only changes its settings.";
-	else if (!std::filesystem::exists(kDTDIniPath, ec))
-		unavailableMessage = "NMN_DeformableTerrain.ini was not found in Data/SKSE/Plugins.";
+	if (!std::filesystem::exists(kTerrainPhysicsDllPath, ec))
+		unavailableMessage = "Terrain Physics (TerrainPhysics.dll) is not installed. This page only changes its settings.";
+	else if (!std::filesystem::exists(kTerrainPhysicsIniPath, ec))
+		unavailableMessage = "TerrainPhysics.ini was not found in Data/SKSE/Plugins.";
 }
 
-const char* DeformableTerrain::GetUnavailableMessage() const
+const char* TerrainPhysics::GetUnavailableMessage() const
 {
 	RefreshAvailability();
 	return unavailableMessage.empty() ? nullptr : unavailableMessage.c_str();
 }
 
-void DeformableTerrain::PostPostLoad()
+void TerrainPhysics::PostPostLoad()
 {
-	if (std::filesystem::exists(kDTDDllPath) && std::filesystem::exists(kDTDIniPath)) {
+	if (std::filesystem::exists(kTerrainPhysicsDllPath) && std::filesystem::exists(kTerrainPhysicsIniPath)) {
 		ReadFromIni();
-		logger::info("[Deformable Terrain] Loaded settings from {}", kDTDIniPath);
+		logger::info("[Terrain Physics] Loaded settings from {}", kTerrainPhysicsIniPath);
 	}
 }
 
-void DeformableTerrain::ReadFromIni()
+void TerrainPhysics::ReadFromIni()
 {
-	std::ifstream stream(kDTDIniPath, std::ios::binary);
+	std::ifstream stream(kTerrainPhysicsIniPath, std::ios::binary);
 	if (!stream) {
-		logger::warn("[Deformable Terrain] Could not read {}", kDTDIniPath);
+		logger::warn("[Terrain Physics] Could not read {}", kTerrainPhysicsIniPath);
 		return;
 	}
 	std::string content((std::istreambuf_iterator<char>(stream)), std::istreambuf_iterator<char>());
@@ -237,16 +237,16 @@ void DeformableTerrain::ReadFromIni()
 	readBool("EnableBloodPools", values.EnableBloodPools);
 }
 
-void DeformableTerrain::WriteKey(const char* a_key, const std::string& a_value) const
+void TerrainPhysics::WriteKey(const char* a_key, const std::string& a_value) const
 {
 	WriteKeys({ { a_key, a_value } });
 }
 
-void DeformableTerrain::WriteKeys(const std::vector<std::pair<std::string, std::string>>& a_values) const
+void TerrainPhysics::WriteKeys(const std::vector<std::pair<std::string, std::string>>& a_values) const
 {
-	std::ifstream stream(kDTDIniPath, std::ios::binary);
+	std::ifstream stream(kTerrainPhysicsIniPath, std::ios::binary);
 	if (!stream) {
-		logger::warn("[Deformable Terrain] Could not open {} for writing", kDTDIniPath);
+		logger::warn("[Terrain Physics] Could not open {} for writing", kTerrainPhysicsIniPath);
 		return;
 	}
 	const std::string content((std::istreambuf_iterator<char>(stream)), std::istreambuf_iterator<char>());
@@ -296,18 +296,18 @@ void DeformableTerrain::WriteKeys(const std::vector<std::pair<std::string, std::
 		out += a_values[i].first + " = " + a_values[i].second + (crlf ? "\r\n" : "\n");
 	}
 
-	std::ofstream output(kDTDIniPath, std::ios::binary | std::ios::trunc);
+	std::ofstream output(kTerrainPhysicsIniPath, std::ios::binary | std::ios::trunc);
 	if (!output) {
-		logger::warn("[Deformable Terrain] Could not write {}", kDTDIniPath);
+		logger::warn("[Terrain Physics] Could not write {}", kTerrainPhysicsIniPath);
 		return;
 	}
 	output.write(out.data(), static_cast<std::streamsize>(out.size()));
 	output.close();
 	if (!output)
-		logger::warn("[Deformable Terrain] Failed to save {}", kDTDIniPath);
+		logger::warn("[Terrain Physics] Failed to save {}", kTerrainPhysicsIniPath);
 }
 
-void DeformableTerrain::WriteAll() const
+void TerrainPhysics::WriteAll() const
 {
 	const auto b = [](bool v) { return std::string(v ? "1" : "0"); };
 	const auto f = [](float v) { return FormatFloat(v); };
@@ -407,20 +407,20 @@ void DeformableTerrain::WriteAll() const
 	});
 }
 
-void DeformableTerrain::DrawSettings()
+void TerrainPhysics::DrawSettings()
 {
-	ImGui::TextWrapped("%s", T(TKEY("intro"), "These controls edit Data/SKSE/Plugins/NMN_DeformableTerrain.ini. Dynamic Terrain Deformation reloads the file while EnableLiveReload is 1."));
+	ImGui::TextWrapped("%s", T(TKEY("intro"), "These controls edit Data/SKSE/Plugins/TerrainPhysics.ini. Terrain Physics reloads the file while EnableLiveReload is 1."));
 
 	if (ImGui::Button(T(TKEY("reload"), "Reload from INI"))) {
 		ReadFromIni();
 	}
-	Util::HoverTip(T(TKEY("reload_tooltip"), "Reads NMN_DeformableTerrain.ini again."));
+	Util::HoverTip(T(TKEY("reload_tooltip"), "Reads TerrainPhysics.ini again."));
 	ImGui::SameLine();
 	if (ImGui::Button(T(TKEY("reset"), "Reset to Defaults"))) {
 		values = Settings{};
 		WriteAll();
 	}
-	Util::HoverTip(T(TKEY("reset_tooltip"), "Writes the default DTD values to NMN_DeformableTerrain.ini."));
+	Util::HoverTip(T(TKEY("reset_tooltip"), "Writes the default Terrain Physics values to TerrainPhysics.ini."));
 
 	if (!liveReload) {
 		ImGui::TextWrapped("%s", T(TKEY("live_reload_off"), "EnableLiveReload is 0 in the INI file. Changes apply after the next game restart."));
@@ -458,7 +458,7 @@ void DeformableTerrain::DrawSettings()
 
 	if (ImGui::CollapsingHeader(T(TKEY("section_terrain"), "Terrain Deformation"), ImGuiTreeNodeFlags_DefaultOpen)) {
 		Check(T(TKEY("enable_tessellation"), "Enable Tessellation"), values.EnableTessellation, "EnableTessellation",
-			T(TKEY("enable_tessellation_tooltip"), "Master switch for DTD terrain tessellation and deformation."));
+			T(TKEY("enable_tessellation_tooltip"), "Master switch for Terrain Physics terrain tessellation and deformation."));
 		Slider(T(TKEY("tessellation_max_factor"), "Tessellation Max Factor"), values.TessellationMaxFactor, 8.0f, 128.0f, "TessellationMaxFactor", "%.1f",
 			T(TKEY("tessellation_max_factor_tooltip"), "Lower to 32 for a small speed boost. 64 is the default."));
 		Slider(T(TKEY("tessellation_target_spacing"), "Tessellation Target Spacing"), values.TessellationTargetSpacing, 0.5f, 8.0f, "TessellationTargetSpacing", "%.2f",
@@ -604,7 +604,7 @@ void DeformableTerrain::DrawSettings()
 	}
 
 	ImGui::Spacing();
-	ImGui::TextWrapped("%s", T(TKEY("surfaces_note"), "Per-texture footprint depth, radius and edge shape are in NMN_DeformableTerrain/Surfaces.ini files, not on this page."));
+	ImGui::TextWrapped("%s", T(TKEY("surfaces_note"), "Per-texture footprint depth, radius and edge shape are in TerrainPhysics/Surfaces.ini files, not on this page."));
 }
 
 #undef I18N_KEY_PREFIX

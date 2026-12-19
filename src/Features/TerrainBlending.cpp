@@ -174,11 +174,11 @@ void TerrainBlending::SetupResources()
 
 void TerrainBlending::PostPostLoad()
 {
-	if (std::filesystem::exists("Data/SKSE/Plugins/NMN_DeformableTerrain.dll")) {
-		conflictMessage = "Disabled because Dynamic Terrain Deformation (NMN_DeformableTerrain.dll) is installed. Terrain Blending and Dynamic Terrain Deformation both change terrain depth and cannot run together. Change DTD options on the Deformable Terrain page.";
+	if (std::filesystem::exists("Data/SKSE/Plugins/TerrainPhysics.dll")) {
+		conflictMessage = "Disabled because Terrain Physics (TerrainPhysics.dll) is installed. Terrain Blending and Terrain Physics both change terrain depth and cannot run together. Change Terrain Physics options on the Terrain Physics page.";
 		loaded = false;
 		settings.Enabled = false;
-		logger::warn("[Terrain Blending] Disabled because NMN_DeformableTerrain.dll (Dynamic Terrain Deformation) is installed");
+		logger::warn("[Terrain Blending] Disabled because TerrainPhysics.dll (Terrain Physics) is installed");
 		return;
 	}
 	Hooks::Install();

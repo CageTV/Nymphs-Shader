@@ -30,6 +30,9 @@ struct HistogramAutoExposure : public PostProcessFeature
 
 		float AdaptSpeed = 1.5f;
 
+		// Interiors only: the final image is multiplied by this. 1 = no change, 0.65 = about 35% darker.
+		float InteriorBrightness = 0.65f;
+
 		// purkinje
 		float PurkinjeStartEV = 1.5f;  // Scene EV100 before exposure, same calibration as AdaptationRange.
 		float PurkinjeMaxEV = -1.f;    // Scene EV100 before exposure.

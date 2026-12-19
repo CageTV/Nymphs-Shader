@@ -2,8 +2,8 @@
     "Histogram Auto Exposure": {
         "settings": {
             "AdaptationRange": {
-                "x": -4.0,
-                "y": 0.0
+                "x": 0.4,
+                "y": 8.0
             }
         }
     },

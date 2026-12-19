@@ -52,7 +52,7 @@
 #include "Features/SnowCover.h"
 #include "Features/SoftBody.h"
 #include "Features/SubsurfaceScattering.h"
-#include "Features/DeformableTerrain.h"
+#include "Features/TerrainPhysics.h"
 #include "Features/TerrainBlending.h"
 #include "Features/TerrainHelper.h"
 #include "Features/TerrainShadows.h"
@@ -113,7 +113,7 @@ namespace globals
 		BodyFluids bodyFluids{};
 		SubsurfaceScattering subsurfaceScattering{};
 		TerrainBlending terrainBlending{};
-		DeformableTerrain deformableTerrain{};
+		TerrainPhysics terrainPhysics{};
 		TerrainHelper terrainHelper{};
 		TerrainShadows terrainShadows{};
 		TreeWind treeWind{};

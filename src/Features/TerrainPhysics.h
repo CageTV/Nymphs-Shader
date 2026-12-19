@@ -5,23 +5,23 @@
 #include <vector>
 
 /**
- * @brief Settings page for Dynamic Terrain Deformation (NMN_DeformableTerrain).
+ * @brief Settings page for Terrain Physics.
  *
- * DTD keeps its options in its own INI file, so this page reads and writes
- * Data/SKSE/Plugins/NMN_DeformableTerrain.ini instead of the Nymphs Shader settings JSON.
+ * Terrain Physics keeps its options in its own INI file, so this page reads and writes
+ * Data/SKSE/Plugins/TerrainPhysics.ini instead of the Nymphs Shader settings JSON.
  */
-struct DeformableTerrain : Feature
+struct TerrainPhysics : Feature
 {
-	virtual std::string GetName() override { return "Deformable Terrain"; }
-	virtual std::string GetDisplayName() override { return T("feature.deformable_terrain.name", "Deformable Terrain"); }
-	virtual std::string GetShortName() override { return "DeformableTerrain"; }
+	virtual std::string GetName() override { return "Terrain Physics"; }
+	virtual std::string GetDisplayName() override { return T("feature.terrain_physics.name", "Terrain Physics"); }
+	virtual std::string GetShortName() override { return "TerrainPhysics"; }
 	virtual std::string_view GetCategory() const override { return FeatureCategories::kLandscapeAndTextures; }
 	virtual std::pair<std::string, std::vector<std::string>> GetFeatureSummary() override
 	{
-		return { T("feature.deformable_terrain.description", "Changes the options of Dynamic Terrain Deformation (NMN_DeformableTerrain): snow depth, footprints, snow sparkle, impacts, heat melting and weather effects."),
-			{ T("feature.deformable_terrain.key_feature_1", "Edits the DTD INI file from the shader menu"),
-				T("feature.deformable_terrain.key_feature_2", "Changes apply live while DTD live reload is on"),
-				T("feature.deformable_terrain.key_feature_3", "Snow, roads, sparkle, impacts, objects, heat, weather and blood controls") } };
+		return { T("feature.terrain_physics.description", "Changes the options of Terrain Physics: snow depth, footprints, snow sparkle, impacts, heat melting and weather effects."),
+			{ T("feature.terrain_physics.key_feature_1", "Edits the Terrain Physics INI file from the shader menu"),
+				T("feature.terrain_physics.key_feature_2", "Changes apply live while Terrain Physics live reload is on"),
+				T("feature.terrain_physics.key_feature_3", "Snow, roads, sparkle, impacts, objects, heat, weather and blood controls") } };
 	}
 	virtual bool UsesMainSettings() const override { return false; }
 	virtual const char* GetUnavailableMessage() const override;
@@ -124,13 +124,13 @@ struct DeformableTerrain : Feature
 	Settings values;
 	bool liveReload = true;
 
-	/** @brief Re-reads the DTD INI file into `values`. */
+	/** @brief Re-reads the Terrain Physics INI file into `values`. */
 	void ReadFromIni();
-	/** @brief Writes one DTD INI key and keeps the rest of the file unchanged. */
+	/** @brief Writes one Terrain Physics INI key and keeps the rest of the file unchanged. */
 	void WriteKey(const char* a_key, const std::string& a_value) const;
-	/** @brief Writes several DTD INI keys in one pass, keeping the rest of the file unchanged. */
+	/** @brief Writes several Terrain Physics INI keys in one pass, keeping the rest of the file unchanged. */
 	void WriteKeys(const std::vector<std::pair<std::string, std::string>>& a_values) const;
-	/** @brief Writes every setting in `values` to the DTD INI file. */
+	/** @brief Writes every setting in `values` to the Terrain Physics INI file. */
 	void WriteAll() const;
 
 private:

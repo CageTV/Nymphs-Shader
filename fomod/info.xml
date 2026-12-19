@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <fomod>
   <Name>Nymphs Shader</Name>
-  <Author>Nymphs Nerds</Author>
-  <Version MachineVersion="1.0.0">1.0.0</Version>
+  <Author>Julio005</Author>
+  <Version MachineVersion="1.0.1">1.0.1</Version>
   <Website>https://nymphnerds.com</Website>
-  <Description>Nymphs Shader is a standalone Skyrim SE/AE shader suite forked from Community Shaders. It bundles Dynamic Terrain Deformation with a Deformable Terrain settings page, Nymphs water shader tuning, a green Nymphs UI theme, and an optional Nymphs Effect 11 ENB preset.</Description>
+  <Description>Nymphs Shader is a standalone Skyrim SE/AE shader suite forked from Community Shaders. It bundles Terrain Physics with its own settings page, Nymphs water shader tuning, a green Nymphs UI theme, and an optional Nymphs Effect 11 ENB preset.</Description>
   <Categories>
     <Category>Visuals</Category>
   </Categories>

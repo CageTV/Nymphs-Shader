@@ -37,7 +37,6 @@ struct Composite : public PostProcessFeature
 		float CompositePadding[3];
 	};
 	static_assert(sizeof(CompositeCB) == 64);
-	static constexpr float kInteriorBrightness = 0.65f;  // Interiors are about 35% darker.
 	std::unique_ptr<ConstantBuffer> compositeCB = nullptr;
 	std::unique_ptr<ConstantBuffer> emptyWaveCB;
 

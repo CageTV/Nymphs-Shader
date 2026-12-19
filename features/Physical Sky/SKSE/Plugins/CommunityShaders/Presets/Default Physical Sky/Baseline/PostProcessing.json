@@ -12,7 +12,7 @@
         "settings": {
             "BlendFactor": 0.009999999776482582,
             "MipBlendFactor": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0],
-            "Threshold": 0.0,
+            "Threshold": 8.0,
             "UpsampleRadius": 5.0
         }
     },
@@ -197,7 +197,7 @@
         "settings": {
             "AdaptArea": [0.6000000238418579, 0.6000000238418579],
             "AdaptSpeed": 1.5,
-            "AdaptationRange": [-2.0, 2.5],
+            "AdaptationRange": [1.97, 8.0],
             "ExposureCompensation": 0.0,
             "PurkinjeMaxEV": -1.0,
             "PurkinjeStartEV": 1.5,

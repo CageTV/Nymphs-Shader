@@ -29,7 +29,7 @@ struct SoftBody;
 struct BodyFluids;
 struct SubsurfaceScattering;
 struct TerrainBlending;
-struct DeformableTerrain;
+struct TerrainPhysics;
 struct TerrainHelper;
 struct TerrainShadows;
 struct TreeWind;
@@ -147,7 +147,7 @@ namespace globals
 		extern BodyFluids bodyFluids;
 		extern SubsurfaceScattering subsurfaceScattering;
 		extern TerrainBlending terrainBlending;
-		extern DeformableTerrain deformableTerrain;
+		extern TerrainPhysics terrainPhysics;
 		extern TerrainHelper terrainHelper;
 		extern TerrainShadows terrainShadows;
 		extern TreeWind treeWind;

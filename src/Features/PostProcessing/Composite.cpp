@@ -269,7 +269,7 @@ Composite::Output Composite::Draw(TextureInfo& inout_tex, ColorGrading* grading,
 	}
 	cbData.HasPhysicalFlare = hasPhysicalFlare ? 1.f : 0.f;
 	cbData.HasPhysicalLens = hasPhysicalLens ? 1.f : 0.f;
-	cbData.InteriorBrightness = darkenInterior ? kInteriorBrightness : 1.f;
+	cbData.InteriorBrightness = !darkenInterior ? 1.f : (exposure ? exposure->settings.InteriorBrightness : HistogramAutoExposure::Settings{}.InteriorBrightness);
 	compositeCB->Update(cbData);
 	std::array<ID3D11SamplerState*, 2> samplers = {
 		hasLocalExposure ? localExposure->linearSampler.get() : (hasFlare ? flare->colorSampler.get() : ((hasPhysicalFlare || hasPhysicalLens || hasPhysicalWave) ? physicalLens->sampler.get() : nullptr)),
