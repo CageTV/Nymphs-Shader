@@ -174,13 +174,10 @@ void TerrainBlending::SetupResources()
 
 void TerrainBlending::PostPostLoad()
 {
-	if (std::filesystem::exists("Data/SKSE/Plugins/TerrainPhysics.dll")) {
-		conflictMessage = "Disabled because Terrain Physics (TerrainPhysics.dll) is installed. Terrain Blending and Terrain Physics both change terrain depth and cannot run together. Change Terrain Physics options on the Terrain Physics page.";
-		loaded = false;
-		settings.Enabled = false;
-		logger::warn("[Terrain Blending] Disabled because TerrainPhysics.dll (Terrain Physics) is installed");
-		return;
-	}
+	// Terrain Physics supports Terrain Blending (near-clip, depth correction and backface culling in its terrain pass),
+	// so the two run together. The Enable switch on the Terrain Blending page turns the blend off if it ever misbehaves.
+	if (std::filesystem::exists("Data/SKSE/Plugins/TerrainPhysics.dll"))
+		logger::info("[Terrain Blending] Terrain Physics is installed; running alongside it");
 	Hooks::Install();
 }
 

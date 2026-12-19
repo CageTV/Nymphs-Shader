@@ -22,7 +22,7 @@ Nymphs Shader keeps the Community Shaders plugin identity (`CommunityShaders.dll
 - **Sun glare facing gate** in Sky Sync: sun glare fades out when the character faces away from the sun, ramps in when facing toward it, and stays on when the sun is overhead.
 - **Interior Brightness**: a slider under Post Processing, Histogram Auto Exposure. It multiplies the image in interiors only. The default is 0.65 (about 35% darker), 1.00 leaves interiors unchanged, and values above 1 brighten them. UI and exteriors do not change.
 - **FOMOD installer**: the AIO package is a FOMOD installer with the Nymph logo and an optional **Nymphs Effect 11** install: ENB preset (`enbseries`, `enbseries.ini`, `d3dcompiler_43.dll`) and the Tabula Weather Look Community Shaders presets.
-- **Terrain Blending message**: when Terrain Physics is present, Terrain Blending is disabled and its message points to the Terrain Physics page.
+- **Terrain Blending with Terrain Physics**: Terrain Blending no longer switches itself off when Terrain Physics is installed. Terrain Physics already supports it, so rocks and objects blend into the deformed terrain.
 - **Performance Mode**: a Low / Medium / High selector on the Home tab sets a global quality level for the heavier features: Upscaling, Screen Space GI, Screen Space Shadows, Volumetric Lighting, Grass Collision, Wetness Effects, Fur Shells and Footstep Particles. You can still change any feature's settings after you pick a level. Press Save to keep the settings.
 
 ### Bundled and fixes
