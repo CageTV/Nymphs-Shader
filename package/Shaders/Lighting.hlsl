@@ -2080,13 +2080,17 @@ EARLY_DEPTH_STENCIL PS_OUTPUT main(PS_INPUT input, bool frontFace : SV_IsFrontFa
 	alpha *= input.Color.w;
 #		endif  // !(defined(TREE_ANIM) || defined(LODOBJECTSHD) || defined(LODOBJECTS))
 #		if defined(DO_ALPHA_TEST)
+	float alphaTestReference = AlphaTestRefRS;
+	if (alphaTestReference <= 0.0) {
+		alphaTestReference = AlphaTestRef > 0.0 ? AlphaTestRef : 0.5;
+	}
 #			if defined(DEPTH_WRITE_DECALS)
 	if (alpha - 0.0156862754 < 0) {
 		discard;
 	}
 	alpha = saturate(1.05 * alpha);
 #			endif  // DEPTH_WRITE_DECALS
-	if (alpha - AlphaTestRefRS < 0) {
+	if (alpha - alphaTestReference < 0) {
 		discard;
 	}
 #		endif  // DO_ALPHA_TEST
@@ -3994,13 +3998,17 @@ EARLY_DEPTH_STENCIL PS_OUTPUT main(PS_INPUT input, bool frontFace : SV_IsFrontFa
 	alpha *= input.Color.w;
 #			endif  // !(defined(TREE_ANIM) || defined(LODOBJECTSHD) || defined(LODOBJECTS))
 #			if defined(DO_ALPHA_TEST)
+	float alphaTestReferenceFinal = AlphaTestRefRS;
+	if (alphaTestReferenceFinal <= 0.0) {
+		alphaTestReferenceFinal = AlphaTestRef > 0.0 ? AlphaTestRef : 0.5;
+	}
 #				if defined(DEPTH_WRITE_DECALS)
 	if (alpha - 0.0156862754 < 0) {
 		discard;
 	}
 	alpha = saturate(1.05 * alpha);
 #				endif  // DEPTH_WRITE_DECALS
-	if (alpha - AlphaTestRefRS < 0) {
+	if (alpha - alphaTestReferenceFinal < 0) {
 		discard;
 	}
 #			endif      // DO_ALPHA_TEST

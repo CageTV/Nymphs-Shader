@@ -629,18 +629,22 @@ PS_OUTPUT main(PS_INPUT input)
 #		elif defined(RENDER_SHADOWMASK_ANY) && defined(VC)
 	alpha *= input.Alpha.y;
 #		endif
+		float alphaTestReference = AlphaTestRef.x;
+		if (alphaTestReference <= 0.0) {
+			alphaTestReference = AlphaTestRefRS > 0.0 ? AlphaTestRefRS : 0.5;
+		}
 #		if defined(GRAYSCALE_TO_ALPHA)
 	float grayScaleColor = TexGrayscaleSampler.SampleBias(SampGrayscaleSampler, float2(baseColor.w, alpha), SharedData::MipBias).w;
-	if (grayScaleColor - AlphaTestRef.x < 0) {
+	if (grayScaleColor - alphaTestReference < 0) {
 		discard;
 	}
 #		endif
 #		if defined(GRAYSCALE_MASK)
-	if (baseColor.y - AlphaTestRef.x < 0) {
+	if (baseColor.y - alphaTestReference < 0) {
 		discard;
 	}
 #		elif !defined(RENDER_SHADOWMAP)
-	if (alpha - AlphaTestRef.x < 0) {
+	if (alpha - alphaTestReference < 0) {
 		discard;
 	}
 #		endif
