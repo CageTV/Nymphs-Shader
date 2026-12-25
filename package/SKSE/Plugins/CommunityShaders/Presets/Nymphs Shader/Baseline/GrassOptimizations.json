@@ -1,0 +1,17 @@
+{
+    "CostBiasStartDistance": 6000,
+    "EnableFarLOD": true,
+    "EnableMeshLOD": false,
+    "EnableMidLOD": true,
+    "EnableOcclusionCulling": true,
+    "Enabled": true,
+    "FarLODPixelSize": 4,
+    "FullDetailPixelSize": 16,
+    "InvisibleFadeCull": 0,
+    "MeshCostBias": 0.3999999463558197,
+    "MeshLODBandPixels": 3,
+    "MidLODPixelSize": 8,
+    "MinDensity": 0.029999999329447746,
+    "RenderDistanceOverride": 0,
+    "SimpleShadingPixelSize": 0
+}

@@ -1,0 +1,60 @@
+{
+    "CharacterCoatIntensity": 5,
+    "CharacterDryTime": 10,
+    "CharacterRainActivityMultiplier": 2.5,
+    "CharacterSpotDebug": 0,
+    "CharacterSpotDensity": 1,
+    "CharacterSpotNormalStrength": 0.75,
+    "CharacterSpotRadius": 0.75,
+    "CharacterSpotRoughness": 0.10000000149011612,
+    "CharacterSpotStrength": 1,
+    "CharacterWetSheen": 0.550000011920929,
+    "DebugSettings": {
+        "EnableIntExOverride": false,
+        "EnablePuddleOverride": false,
+        "EnableRainOverride": false,
+        "EnableWetnessOverride": false,
+        "PuddleWetnessOverride": [
+            0,
+            0
+        ],
+        "RainOverride": [
+            0,
+            0
+        ],
+        "WetnessOverride": [
+            0,
+            0
+        ]
+    },
+    "EnableCharacterRainSpots": 1,
+    "EnableRaindropFx": 1,
+    "EnableRipples": 1,
+    "EnableSplashes": 1,
+    "EnableVanillaRipples": 0,
+    "EnableWeaponRainDrops": 1,
+    "EnableWetnessEffects": 1,
+    "GrassWetnessRoughness": 0.11999999731779099,
+    "HairWetness": 0.5,
+    "MaxPuddleWetness": 1.5,
+    "MaxRainWetness": 1,
+    "MaxShoreWetness": 1,
+    "MinRainWetness": 0.6499999761581421,
+    "PuddleMaxAngle": 0.949999988079071,
+    "PuddleMinWetness": 0.8500000238418579,
+    "PuddleRadius": 1,
+    "RaindropChance": 1,
+    "RaindropFxRange": 1000,
+    "RaindropGridSize": 4,
+    "RaindropInterval": 1,
+    "RippleBreadth": 0.5,
+    "RippleLifetime": 0.5,
+    "RippleRadius": 1,
+    "RippleStrength": 1,
+    "ShoreRange": 32,
+    "SplashesLifetime": 10,
+    "SplashesMaxRadius": 0.5,
+    "SplashesMinRadius": 0.30000001192092896,
+    "SplashesStrength": 1.0499999523162842,
+    "WeatherTransitionSpeed": 3
+}

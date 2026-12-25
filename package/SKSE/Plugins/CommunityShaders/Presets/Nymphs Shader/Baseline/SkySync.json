@@ -1,0 +1,15 @@
+{
+    "CrescentMoonIntensity": 0.25,
+    "CustomAngle": -35,
+    "DimSunlightUnderHorizon": true,
+    "DimVolumetricLighting": true,
+    "Enabled": true,
+    "FullMoonIntensity": 1,
+    "HorizonFadeHours": 0.699999988079071,
+    "MinShadowElevation": 10,
+    "MoonLightSource": 0,
+    "NewMoonIntensity": 0.05000000074505806,
+    "ShadowTransitionDuration": 100,
+    "SunPath": 0,
+    "UseAlternateSunPath": false
+}

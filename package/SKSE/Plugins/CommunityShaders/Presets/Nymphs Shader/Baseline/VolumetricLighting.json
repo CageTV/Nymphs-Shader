@@ -1,0 +1,16 @@
+{
+    "ExteriorCustomSize": {
+        "Depth": 90,
+        "Height": 192,
+        "Width": 320
+    },
+    "ExteriorEnabled": true,
+    "ExteriorQuality": 2,
+    "InteriorCustomSize": {
+        "Depth": 90,
+        "Height": 192,
+        "Width": 320
+    },
+    "InteriorEnabled": true,
+    "InteriorQuality": 2
+}

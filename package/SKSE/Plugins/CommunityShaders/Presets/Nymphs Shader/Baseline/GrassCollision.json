@@ -1,0 +1,14 @@
+{
+    "CollisionImpactStrength": 3,
+    "CollisionRadiusScale": 1,
+    "CompressionHeight": 10,
+    "CompressionRecovery": 0.25,
+    "Damping": 7.5,
+    "EnableGrassCollision": true,
+    "GrassInteractionRadius": 25,
+    "MaximumBend": 89,
+    "MaximumCompressibleGrassHeight": 40,
+    "MaximumCompression": 0.20000000298023224,
+    "SpringStrength": 5,
+    "TrackRagdolls": true
+}

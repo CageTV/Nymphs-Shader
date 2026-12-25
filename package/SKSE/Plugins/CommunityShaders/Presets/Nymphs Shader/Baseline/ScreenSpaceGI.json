@@ -1,0 +1,32 @@
+{
+    "AOPower": 1,
+    "AORadius": 256,
+    "BlurRadius": 2,
+    "DebugUseUnjitteredCameraReconstruction": false,
+    "DepthDisocclusion": 0.10000000149011612,
+    "DepthFadeRange": [
+        40000,
+        50000
+    ],
+    "DistanceNormalisation": 2,
+    "EnableAdaptiveSampling": false,
+    "EnableBlur": true,
+    "EnableExperimentalSpecularGI": false,
+    "EnableGI": true,
+    "EnableTemporalDenoiser": true,
+    "EnableVanillaSSAO": false,
+    "Enabled": true,
+    "GIDistanceCompensation": 0,
+    "GIRadius": 256,
+    "GISaturation": 0.7999998927116394,
+    "GIStrength": 1,
+    "MaxAccumFrames": 16,
+    "MinScreenRadius": 0.009999999776482582,
+    "NormalDisocclusion": 0.10000000149011612,
+    "NumSlices": 4,
+    "NumSteps": 8,
+    "ResolutionMode": 1,
+    "ResourceProfile": 0,
+    "Thickness": 32,
+    "UseStereoReproject": true
+}

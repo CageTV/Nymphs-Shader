@@ -1,0 +1,7 @@
+{
+    "EnableFoliageAmbientBoost": 0,
+    "EnableFoliageAmbientFlip": 1,
+    "EnableFoliageScattering": 1,
+    "EnableGrassScattering": 1,
+    "FoliageAmbientAmount": 0.25
+}

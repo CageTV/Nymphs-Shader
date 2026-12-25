@@ -1,0 +1,13 @@
+{
+    "EnableSkin": true,
+    "ExtraSkinWetness": 0,
+    "FullSweat": 0.15000000596046448,
+    "StartSweat": 0.75,
+    "WetFadeTime": 10,
+    "WetParams": [
+        512,
+        0.699999988079071,
+        10,
+        4
+    ]
+}

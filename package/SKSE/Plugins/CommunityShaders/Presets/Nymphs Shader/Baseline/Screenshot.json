@@ -1,0 +1,24 @@
+{
+    "ApplyCropToScreenshot": true,
+    "CopyToClipboard": false,
+    "CropH": 1,
+    "CropPresets": [
+        {
+            "name": "Full Frame",
+            "uv": [
+                0,
+                0,
+                1,
+                1
+            ]
+        }
+    ],
+    "CropW": 1,
+    "CropX": 0,
+    "CropY": 0,
+    "HdrPngBitDepth": 11,
+    "ScreenshotPath": "Screenshots",
+    "SdrUsePng": true,
+    "SeenDefaultPresetNames": [],
+    "SelectedPresetIndex": 0
+}

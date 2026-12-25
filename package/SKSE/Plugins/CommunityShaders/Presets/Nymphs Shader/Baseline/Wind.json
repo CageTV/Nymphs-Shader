@@ -1,0 +1,217 @@
+{
+    "enableAmbientGrassWind": true,
+    "enableGrassWindSpring": true,
+    "enableGrassWindSpringBend": true,
+    "enableTrunkBend": true,
+    "enableWindFieldGustDistortion": true,
+    "grassTransientBendStrength": 32.5,
+    "grassTransientFlutterFrequency": 6,
+    "grassTransientFlutterHalfLife": 0.15000000596046448,
+    "grassTransientFlutterStrength": 1,
+    "grassWindCompressionToBend": 0.5,
+    "grassWindFlutterAmplitudeResponse": [
+        1,
+        1.5,
+        2
+    ],
+    "grassWindFlutterFrequency": 1,
+    "grassWindFlutterGustInfluence": 2,
+    "grassWindFlutterStrength": 1.0099999904632568,
+    "grassWindFlutterWaveScale": 2,
+    "grassWindMaximumTilt": 89,
+    "grassWindResponse": 13,
+    "grassWindSensitivity": 2.5,
+    "grassWindSpringDamping": 0.8199999928474426,
+    "grassWindSpringFrequency": 4.010000228881836,
+    "grassWindSpringQuality": [
+        {
+            "maxDistance": 3000,
+            "textureSize": 1024
+        },
+        {
+            "maxDistance": 6262,
+            "textureSize": 512
+        },
+        {
+            "maxDistance": 12000,
+            "textureSize": 256
+        }
+    ],
+    "overrideTrunkWindIntensity": false,
+    "processFarRangeTransients": true,
+    "processMidRangeTransients": true,
+    "treeLeafBaseWindFlutterGain": 5,
+    "treeTransientSpringDamping": 0.699999988079071,
+    "treeTransientSpringFrequency": 2,
+    "treeWindGustScale": 1,
+    "treeWindGustSoftLimit": 0.75,
+    "treeWindSpringDamping": 0.699999988079071,
+    "treeWindSpringFrequency": 0.6000000238418579,
+    "trunkWindBendSensitivity": 1.0199999809265137,
+    "trunkWindIntensityOverride": 1,
+    "windEffects": {
+        "dragon": {
+            "crashImpact": {
+                "distance": 3200,
+                "propagationSpeed": 2600,
+                "strength": 3,
+                "waveHalfWidth": 500
+            },
+            "crashesEnabled": true,
+            "enabled": true,
+            "forcefulImpact": {
+                "distance": 2200,
+                "propagationSpeed": 2200,
+                "strength": 1.7999999523162842,
+                "waveHalfWidth": 360
+            },
+            "impactDecayTime": 2,
+            "impactDeduplicationTime": 0.30000001192092896,
+            "landingsEnabled": true,
+            "normalImpact": {
+                "distance": 1400,
+                "propagationSpeed": 1800,
+                "strength": 1.5,
+                "waveHalfWidth": 240
+            },
+            "shoutsEnabled": true,
+            "strength": 1,
+            "trackingDistance": 12000,
+            "wingbeatDecayTime": 1.1200000047683716,
+            "wingbeatDistance": 2392,
+            "wingbeatFallbackCooldown": 0.10000000149011612,
+            "wingbeatPropagationSpeed": 2200,
+            "wingbeatStrength": 1.600000023841858,
+            "wingbeatWaveHalfWidth": 238,
+            "wingbeatsEnabled": true
+        },
+        "explosions": {
+            "decayTime": 0.8999999761581421,
+            "enabled": true,
+            "intensity": 1,
+            "radiusMultiplier": 1
+        },
+        "fusRoDah": {
+            "decayTime": 0.6200000047683716,
+            "distanceMultiplier": 3,
+            "enabled": true,
+            "intensity": 1,
+            "speedMultiplier": 1,
+            "widthMultiplier": 1.6100000143051147
+        },
+        "heavyImpacts": {
+            "beastTransformation": {
+                "decayTime": 1.2999999523162842,
+                "distance": 1700,
+                "propagationSpeed": 1900,
+                "strength": 1.7999999523162842,
+                "waveHalfWidth": 320
+            },
+            "centurionHeavyAttack": {
+                "decayTime": 1.100000023841858,
+                "distance": 1800,
+                "propagationSpeed": 2100,
+                "strength": 2,
+                "waveHalfWidth": 300
+            },
+            "deduplicationTime": 0.3499999940395355,
+            "dragonGroundAttack": {
+                "decayTime": 1.2000000476837158,
+                "distance": 2000,
+                "propagationSpeed": 2200,
+                "strength": 2.200000047683716,
+                "waveHalfWidth": 340
+            },
+            "enabled": true,
+            "giantClub": {
+                "decayTime": 1.399999976158142,
+                "distance": 2200,
+                "propagationSpeed": 2200,
+                "strength": 2.5,
+                "waveHalfWidth": 360
+            },
+            "mammothHeavyAttack": {
+                "decayTime": 1.2000000476837158,
+                "distance": 1900,
+                "propagationSpeed": 2000,
+                "strength": 2,
+                "waveHalfWidth": 320
+            },
+            "powerAttack": {
+                "coneHalfAngle": 40,
+                "decayTime": 0.6499999761581421,
+                "distance": 1000,
+                "propagationSpeed": 2800,
+                "strength": 0.8999999761581421,
+                "waveHalfWidth": 200
+            },
+            "powerAttacks": true,
+            "shieldCharge": {
+                "coneHalfAngle": 45,
+                "decayTime": 0.699999988079071,
+                "distance": 1100,
+                "propagationSpeed": 2800,
+                "strength": 1.2999999523162842,
+                "waveHalfWidth": 220
+            },
+            "strength": 1,
+            "trackingDistance": 12000,
+            "trollPowerAttack": {
+                "decayTime": 1,
+                "distance": 1300,
+                "propagationSpeed": 1800,
+                "strength": 1.399999976158142,
+                "waveHalfWidth": 260
+            }
+        },
+        "projectileMagic": {
+            "decayTime": 0.6499999761581421,
+            "dragonStrength": 1.350000023841858,
+            "enabled": true,
+            "impactStrength": 0.800000011920929,
+            "launchStrength": 0.699999988079071,
+            "radiusMultiplier": 1
+        },
+        "spellShout": {
+            "cyclone": true,
+            "elementalBreath": true,
+            "enabled": true,
+            "masterDestruction": true,
+            "strength": 1,
+            "whirlwindSprint": true
+        },
+        "stormCall": {
+            "decayTime": 0.800000011920929,
+            "enabled": true,
+            "radius": 900,
+            "strength": 1
+        },
+        "weaponThrowVR": {
+            "bowLength": 320,
+            "decayTime": 0.6000000238418579,
+            "enabled": true,
+            "fullStrengthSpeed": 1800,
+            "impactStrength": 0.800000011920929,
+            "launchStrength": 0.6499999761581421,
+            "minimumSpeed": 150,
+            "radius": 220,
+            "strength": 1,
+            "wakeLength": 900
+        }
+    },
+    "windFieldDirectionTransitionDuration": 15,
+    "windFieldGustAdvectionMultiplier": 0.9300000071525574,
+    "windFieldGustAdvectionResponse": [
+        0.20000000298023224,
+        0.5,
+        0.75
+    ],
+    "windFieldGustAmplitude": 1,
+    "windFieldGustCoverage": 0.5,
+    "windFieldGustCrosswindScale": 563,
+    "windFieldGustDistortionScale": 1,
+    "windFieldGustDistortionSpeed": 0.8799999952316284,
+    "windFieldGustDistortionStrength": 1,
+    "windFieldGustEdgeSoftness": 0.3100000023841858,
+    "windFieldGustScale": 409
+}

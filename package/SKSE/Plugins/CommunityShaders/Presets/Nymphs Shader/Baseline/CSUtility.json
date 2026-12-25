@@ -1,0 +1,168 @@
+{
+    "ambientLightMult": 1,
+    "bloomEnhancement": {
+        "Default": {
+            "BloomSaturation": 0.8999999761581421,
+            "BloomTint": [
+                1,
+                0.9800000190734863,
+                0.9399999976158142
+            ],
+            "CompressionCeiling": 1.5,
+            "CompressionThreshold": 0,
+            "EnhancementIntensity": 1,
+            "HaloRadius": 3.5,
+            "HaloSpread": 0.8500000238418579
+        },
+        "Dreamy": {
+            "BloomSaturation": 0.8500000238418579,
+            "BloomTint": [
+                0.6470588445663452,
+                0.8039215803146362,
+                1
+            ],
+            "CompressionCeiling": 0.8999999761581421,
+            "CompressionThreshold": 0.07999999821186066,
+            "EnhancementIntensity": 2.5,
+            "HaloRadius": 4,
+            "HaloSpread": 0.7200000286102295
+        },
+        "Enabled": 0,
+        "Fantasy": {
+            "BloomSaturation": 1.2999999523162842,
+            "BloomTint": [
+                1,
+                0.9800000190734863,
+                0.9399999976158142
+            ],
+            "CompressionCeiling": 0.6700000166893005,
+            "CompressionThreshold": 0,
+            "EnhancementIntensity": 4,
+            "HaloRadius": 5,
+            "HaloSpread": 1
+        },
+        "SelectedPreset": 0
+    },
+    "cloudBrightness": 1,
+    "cloudGammaOffset": 0,
+    "cloudSaturation": 1,
+    "directionalLightMult": 1,
+    "effectBrightness": 1,
+    "effectLightingMult": 1,
+    "emitColorMult": 1,
+    "fogAlphaGammaOffset": 0,
+    "fogGammaOffset": 0,
+    "fogIntensity": 1,
+    "glowmapMult": 1,
+    "linearOmnidirectionalBulbMult": 1,
+    "linearPointLightMult": 1,
+    "linearSpotlightMult": 1,
+    "omnidirectionalBulbMult": 1,
+    "pointLightMult": 1,
+    "sceneBrightness": 1,
+    "sceneDof": {
+        "baseline": {
+            "autoFocus": false,
+            "autoFocusSettings": {
+                "blurMultiplier": 0,
+                "farBlur": 0,
+                "farDistance": 0,
+                "farRange": 0,
+                "nearBlur": 0,
+                "nearDistance": 0,
+                "nearRange": 0
+            },
+            "blurRadius": 0,
+            "distance": 0,
+            "excludeSky": false,
+            "mode": 0,
+            "range": 10000,
+            "strength": 0.75
+        },
+        "locked": true,
+        "values": {
+            "autoFocus": false,
+            "autoFocusSettings": {
+                "blurMultiplier": 0,
+                "farBlur": 0,
+                "farDistance": 0,
+                "farRange": 0,
+                "nearBlur": 0,
+                "nearDistance": 0,
+                "nearRange": 0
+            },
+            "blurRadius": 0,
+            "distance": 0,
+            "excludeSky": false,
+            "mode": 0,
+            "range": 10000,
+            "strength": 0.75
+        }
+    },
+    "skyBrightness": 1,
+    "skyGammaOffset": 0,
+    "skySaturation": 1,
+    "skyStaticBrightness": 1,
+    "skyStaticTransparency": 0,
+    "spotlightMult": 1,
+    "sunGlareIntensity": 1,
+    "underwaterDof": {
+        "baseline": {
+            "autoFocus": false,
+            "autoFocusSettings": {
+                "blurMultiplier": 1,
+                "farBlur": 0,
+                "farDistance": 0,
+                "farRange": 0,
+                "nearBlur": 0,
+                "nearDistance": 0,
+                "nearRange": 0
+            },
+            "blurRadius": 2,
+            "distance": 0,
+            "excludeSky": false,
+            "mode": 2,
+            "range": 0,
+            "strength": 0
+        },
+        "locked": false,
+        "values": {
+            "autoFocus": false,
+            "autoFocusSettings": {
+                "blurMultiplier": 1,
+                "farBlur": 0,
+                "farDistance": 0,
+                "farRange": 0,
+                "nearBlur": 0,
+                "nearDistance": 0,
+                "nearRange": 0
+            },
+            "blurRadius": 2,
+            "distance": 0,
+            "excludeSky": false,
+            "mode": 2,
+            "range": 0,
+            "strength": 0
+        }
+    },
+    "useAmbientEffectLighting": false,
+    "vlGammaOffset": 0,
+    "vlIntensity": 1,
+    "water": {
+        "brightness": 1,
+        "causticsDispersion": 1,
+        "causticsSpeed": 1,
+        "causticsStrength": 1,
+        "causticsTiling": 1,
+        "fresnelMax": 1,
+        "fresnelMin": 0,
+        "muddiness": 1,
+        "parallaxQuality": 16,
+        "parallaxStrength": 1,
+        "reflectionAmount": 1,
+        "refractionAmount": 1,
+        "sunSpecularMultiplier": 1,
+        "waveAmplitude": 1
+    },
+    "waterGammaOffset": 0
+}

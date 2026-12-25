@@ -1,0 +1,19 @@
+{
+    "BaseColorMult": 1.5,
+    "DiffuseIndirectMult": 1,
+    "DiffuseMult": 1,
+    "EnableSelfShadow": 1,
+    "EnableTangentShift": 1,
+    "Enabled": 1,
+    "HairGlossiness": 70,
+    "HairMode": 1,
+    "HairSaturation": 1,
+    "PrimaryTangentShift": 0.5,
+    "SecondaryTangentShift": -0.25,
+    "SelfShadowExponent": 0.10000000149011612,
+    "SelfShadowScale": 2.5,
+    "SelfShadowStrength": 1,
+    "SpecularIndirectMult": 1,
+    "SpecularMult": 1,
+    "Transmission": 1
+}

@@ -1,0 +1,11 @@
+{
+    "BasicGrassBrightness": 0.800000011920929,
+    "ComplexGrassThreshold": 0.029999999329447746,
+    "EnableWrappedLighting": 0,
+    "FarLODBrightness": 1,
+    "Glossiness": 20,
+    "MidLODBrightness": 1,
+    "OverrideComplexGrassSettings": 1,
+    "SpecularStrength": 0.5,
+    "SubsurfaceScatteringAmount": 1
+}

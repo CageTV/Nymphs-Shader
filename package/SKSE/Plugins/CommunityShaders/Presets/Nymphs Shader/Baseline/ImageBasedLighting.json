@@ -1,0 +1,16 @@
+{
+    "DALCAmount": 0,
+    "DALCMode": 0,
+    "DisableInInteriors": true,
+    "DisableInLoadingScreen": true,
+    "DisableInWorldMap": true,
+    "EnableIBL": 0,
+    "EnableReflectionFallback": 0,
+    "EnvIBLSaturation": 1,
+    "EnvIBLScale": 0.75,
+    "FogAmount": 0,
+    "PreserveFogLuminance": 0,
+    "SkyIBLSaturation": 1,
+    "SkyIBLScale": 1.5,
+    "UseStaticIBL": 1
+}

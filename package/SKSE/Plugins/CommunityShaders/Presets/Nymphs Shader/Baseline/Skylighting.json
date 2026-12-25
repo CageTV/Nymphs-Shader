@@ -1,0 +1,13 @@
+{
+    "EnableIncrementalProbeUpdates": false,
+    "EnableReducedUpdateFrequency": false,
+    "EnableSkylighting": true,
+    "MaxZenith": 1.570796251296997,
+    "MinDiffuseVisibility": 0.10000000149011612,
+    "MinSpecularVisibility": 0.10000000149011612,
+    "OcclusionUpdateInterval": 1,
+    "ProbeArrayWorldSizeCells": 2.44140625,
+    "ProbeGridQuality": 2,
+    "ProbeUpdateInterval": 1,
+    "StableSliceCount": 16
+}

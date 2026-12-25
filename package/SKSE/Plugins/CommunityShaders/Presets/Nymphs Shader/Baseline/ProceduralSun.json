@@ -1,0 +1,11 @@
+{
+    "cloudOcclusionStrength": 1,
+    "diskIntensity": 6,
+    "edgeSoftness": 0.125,
+    "enabled": 1,
+    "haloAngularWidth": 0.06981316953897476,
+    "haloEnabled": 1,
+    "haloFalloff": 10,
+    "haloIntensity": 0.4000000059604645,
+    "sunDiskAngularRadius": 0.009250245057046413
+}

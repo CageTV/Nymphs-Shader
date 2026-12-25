@@ -1,0 +1,8 @@
+{
+    "EnableComplexMaterial": 1,
+    "EnableHeightBlending": 1,
+    "EnableParallax": 1,
+    "EnableParallaxWarpingFix": 1,
+    "EnableShadows": 1,
+    "EnableTerrain": 0
+}

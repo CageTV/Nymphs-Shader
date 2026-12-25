@@ -1,0 +1,18 @@
+{
+    "BackgroundOpacity": 0.5,
+    "FrameHistorySize": 600,
+    "Position": [
+        10,
+        10
+    ],
+    "PositionSet": false,
+    "ShowBorder": true,
+    "ShowCSPasses": true,
+    "ShowDrawCalls": true,
+    "ShowFPS": true,
+    "ShowPostFGFrameTimeGraph": true,
+    "ShowPreFGFrameTimeGraph": true,
+    "ShowVRAM": true,
+    "TextSize": 1,
+    "UpdateInterval": 0.5
+}
