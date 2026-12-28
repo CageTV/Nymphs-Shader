@@ -34,7 +34,7 @@ project(
 set(PLUGIN_DISPLAY_NAME "Nymphs Shader")
 set(PLUGIN_LOG_NAME "NymphsShader")
 # Version shown in the menu header
-set(PLUGIN_RELEASE_LABEL "2.0.2 Nerdy")
+set(PLUGIN_RELEASE_LABEL "2.0.3 Nerdy")
 
 # default install path
 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)

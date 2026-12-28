@@ -2,7 +2,7 @@
   <img src="package/Interface/CommunityShaders/Icons/Nymphs%20Shader%20Logo/nymphs-banner.png" alt="Nymphs Shader" width="100%">
 </p>
 
-<h1 align="center">Nymphs Shader 2.0.2 "Nerdy"</h1>
+<h1 align="center">Nymphs Shader 2.0.3 "Nerdy"</h1>
 
 <p align="center">A Community Shader for Nymphs Savage World.</p>
 
@@ -31,6 +31,10 @@ with it. If the Community Shaders team would like to incorporate any of it, plea
   particle simulation and the underwater look.
 - Vanilla depth of field stays on under water, so underwater fog still draws.
 - Left out: the Open Shaders physical particle features and Snow Deformation (Terrain Physics covers snow).
+
+## Included LUTs
+
+[Sswaye's Look Up Tables](https://www.nexusmods.com/skyrimspecialedition/mods/181473), by Sswaye. Pick them under Post Processing, Color Grading and Tone Mapping, Finishing LUT.
 
 ## Install
 
