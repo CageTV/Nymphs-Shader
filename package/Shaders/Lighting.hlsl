@@ -631,6 +631,11 @@ struct PS_OUTPUT
 
 #ifdef PSHADER
 
+// Preserve the shared vertex layout, but only request primitive IDs where actor coatings can bind.
+#	if !defined(DEFERRED) || defined(HAIR) || defined(EYE)
+#		undef SSPP_ACTOR_COATINGS
+#	endif
+
 SamplerState SampTerrainParallaxSampler : register(s1);
 
 #	if defined(LANDSCAPE)
@@ -1320,6 +1325,14 @@ FUR_EARLY_DEPTH_STENCIL PS_OUTPUT main(PS_INPUT input,
 	bool frontFace : SV_IsFrontFace)
 {
 	PS_OUTPUT psout;
+#	if defined(SNOW_COVER)
+	bool snowActive = SnowCover::IsActive() && !(Permutation::ExtraShaderDescriptor & Permutation::ExtraFlags::SnowInactive);
+#		if defined(TREE_ANIM)
+	const bool applySnow = snowActive;
+#		else
+	const bool applySnow = snowActive && !(Permutation::ExtraShaderDescriptor & Permutation::ExtraFlags::NoSnow);
+#		endif
+#	endif
 #	if defined(LANDSCAPE) && defined(SNOW_DEFORMATION)
 	const float groundCompaction = input.WorldPosition.w;
 	const float authoredSnowCompaction = input.PreviousWorldPosition.w;
@@ -1774,24 +1787,30 @@ FUR_EARLY_DEPTH_STENCIL PS_OUTPUT main(PS_INPUT input,
 		displacementParams[5].HeightScale *= LandscapeTexture6PBRParams.y;
 #			endif
 
+		DisplacementParams blendParams[6] = displacementParams;
+		float terrainParallaxScale = 1.0;
 #			if defined(SNOW_COVER) && defined(SNOW_DEFORMATION)
 		[unroll] for (uint layer = 0; layer < 6; ++layer)
 			displacementParams[layer]
 				.HeightScale *= 1.0 - snowBurial;
+		if (applySnow || !SharedData::extendedMaterialSettings.EnableHeightBlending)
+			blendParams = displacementParams;
+		else
+			terrainParallaxScale = 1.0 - snowBurial;
 #			endif
 		float weights[6];
 		weights[0] = weights[1] = weights[2] = weights[3] = weights[4] = weights[5] = 0.0;
 
 		const bool doTerrainPom = ExtendedMaterials::TerrainHasAnyDisplacement() &&
-		                          ExtendedMaterials::TerrainMaxWeightedHeightScale(input, displacementParams) > 0.01;
+		                          ExtendedMaterials::TerrainMaxWeightedHeightScale(input, blendParams) > 0.01;
 		[branch] if (doTerrainPom)
 		{
-			uv = ExtendedMaterials::GetParallaxCoords(input, viewPosition.z, uv, mipLevels, terrainMaxTexDim, viewDirection, tbnTr, screenNoise, displacementParams, sharedOffset, parallaxSurfaceHeight, weights);
+			uv = ExtendedMaterials::GetParallaxCoords(input, viewPosition.z, uv, mipLevels, terrainMaxTexDim, viewDirection, tbnTr, screenNoise, blendParams, sharedOffset, parallaxSurfaceHeight, weights, terrainParallaxScale);
 		}
 		else if (SharedData::extendedMaterialSettings.EnableHeightBlending)
 		{
 			float unusedHeight;
-			unusedHeight = ExtendedMaterials::GetTerrainHeight(screenNoise, input, uv, mipLevels, displacementParams, 1.0, input.LandBlendWeights1, input.LandBlendWeights2.xy, sharedOffset, weights);
+			unusedHeight = ExtendedMaterials::GetTerrainHeight(screenNoise, input, uv, mipLevels, blendParams, 1.0, input.LandBlendWeights1, input.LandBlendWeights2.xy, sharedOffset, weights);
 		}
 
 		if (SharedData::extendedMaterialSettings.EnableHeightBlending) {
@@ -1947,6 +1966,12 @@ FUR_EARLY_DEPTH_STENCIL PS_OUTPUT main(PS_INPUT input,
 		skinsk = TexRimSoftLightWorldMapOverlaySampler.Sample(SampRimSoftLightWorldMapOverlaySampler, uv);
 	}
 	float4 skinWetnessNormal = float4(0.5f, 0.5f, 1.f, 1.f);
+	// Auto-found `_wet` files may be grayscale height maps, and their mask only gates the wet normal.
+	static const float LegacyWetFlag = 2.0f;
+	static const float GrayscaleMinAlpha = 253.0f / 255.0f;
+	static const float GrayscaleMaxSpread = 8.0f / 255.0f;
+	bool legacyWetness = Skin::skinMaterialFlags.y == LegacyWetFlag;
+	bool skinWetNormalOff = false;
 
 	if (hasSkinExtra && skinEnabled) {
 		skinExtra = TexSkinExtraSampler.Sample(SampColorSampler, uv);
@@ -1957,8 +1982,20 @@ FUR_EARLY_DEPTH_STENCIL PS_OUTPUT main(PS_INPUT input,
 	}
 	if (hasSkinWetness && skinEnabled) {
 		skinWetnessSample = TexSkinWetnessSampler.Sample(SampColorSampler, uv);
-		skinWetnessNormal.xyz = skinWetnessSample.xyz;
-		skinWetMask = saturate(skinWetnessSample.w);
+		bool redOnly = skinWetnessSample.y == 0.0f && skinWetnessSample.z == 0.0f;
+		float colorSpread = max(skinWetnessSample.x, max(skinWetnessSample.y, skinWetnessSample.z)) - min(skinWetnessSample.x, min(skinWetnessSample.y, skinWetnessSample.z));
+		bool grayscale = colorSpread <= GrayscaleMaxSpread && skinWetnessSample.w >= GrayscaleMinAlpha;
+		if (legacyWetness && (redOnly || grayscale)) {
+			skinWetMask = skinWetnessSample.x;
+			skinWetnessNormal.xyz = CalculateNormalFromHeight(skinWetMask, skinData.wetParams.w * 0.0001f, uv) * 0.5f + 0.5f;
+		} else {
+			skinWetnessNormal.xyz = skinWetnessSample.xyz;
+			skinWetMask = saturate(skinWetnessSample.w);
+		}
+		if (legacyWetness) {
+			skinWetNormalOff = skinWetMask == 0.0f;
+			skinWetMask = 1.0f;
+		}
 	} else {
 		skinWetMask = 1.0;
 	}
@@ -2262,7 +2299,7 @@ FUR_EARLY_DEPTH_STENCIL PS_OUTPUT main(PS_INPUT input,
 			if (skinData.skinParams2.y > 1.0f) {
 				wetNormal = lerp(wetNormal, tangentNormal, saturate(skinData.skinParams2.y - 1.0f));
 			}
-			float3 combinedWetNormal = normalize(ReorientNormal(combinedTangentNormal, wetNormal));
+			float3 combinedWetNormal = skinWetNormalOff ? combinedTangentNormal : normalize(ReorientNormal(combinedTangentNormal, wetNormal));
 			skinWetNormal = normalize(lerp(worldNormal.xyz, mul(tbn, combinedWetNormal), saturate(skinWetness)));
 		}
 #		endif
@@ -2672,12 +2709,14 @@ FUR_EARLY_DEPTH_STENCIL PS_OUTPUT main(PS_INPUT input,
 					material.Roughness = envColorBase.a;
 				} else {
 #			if defined(VANILLA_FRESNEL)
-					material.F0 = saturate(Color::CompensateConvertedColor(Color::SkyrimGammaToLinear(envColorBase.rgb)) * Math::PI * SharedData::vanillaFresnelSettings.CubemapToF0Multiplier);
-					material.Roughness = material.Roughness;
-#			else
-					material.F0 = 1.0;
-					material.Roughness = 1.0 / 8.0;
+					if (enableVanillaFresnel)
+						material.F0 = saturate(Color::CompensateConvertedColor(Color::SkyrimGammaToLinear(envColorBase.rgb)) * Math::PI * SharedData::vanillaFresnelSettings.CubemapToF0Multiplier);
+					else
 #			endif
+					{
+						material.F0 = 1.0;
+						material.Roughness = 1.0 / 8.0;
+					}
 				}
 
 #			if defined(CREATOR)
@@ -2781,16 +2820,11 @@ FUR_EARLY_DEPTH_STENCIL PS_OUTPUT main(PS_INPUT input,
 	float waterHeight = waterData.w;
 
 #	if defined(SNOW_COVER)
-	bool snowActive = SnowCover::IsActive() && !(Permutation::ExtraShaderDescriptor & Permutation::ExtraFlags::SnowInactive);
 	float snowFactor = 0;
 #		if defined(LANDSCAPE) && defined(SNOW_DEFORMATION)
 	float snowDeformationReveal = 0.0;
 #		endif
-	[branch] if (snowActive
-#		if !defined(TREE_ANIM)
-	             && !(Permutation::ExtraShaderDescriptor & Permutation::ExtraFlags::NoSnow)
-#		endif
-	)
+	[branch] if (applySnow)
 	{
 #		if defined(SKYLIGHTING)
 		float snowSkyVisibility = (inWorld || inReflection) ? SphericalHarmonics::Unproject(skylightingSH, float3(0, 0, 1)) : 0;
@@ -3117,12 +3151,15 @@ FUR_EARLY_DEPTH_STENCIL PS_OUTPUT main(PS_INPUT input,
 #	endif
 
 #	ifdef SSPP_ACTOR_COATINGS
-	float2 coatingUV = -1;
-	[branch] if (CoatingEnabled != 0) coatingUV = GeneratedCoatingUV(primitive, input.CoatingPosition);
-	float4 actorCoating = ApplyActorCoating(coatingUV, SampColorSampler, material, baseColor.xyz);
+	float4 actorCoating = 0;
+	[branch] if (CoatingEnabled != 0)
+	{
+		float2 coatingUV = GeneratedCoatingUV(primitive, input.CoatingPosition);
+		actorCoating = ApplyActorCoating(coatingUV, SampColorSampler, material, baseColor.xyz);
 #		if defined(WETNESS_EFFECTS)
-	waterRoughnessSpecular = lerp(waterRoughnessSpecular, 1, actorCoating.x);
+		waterRoughnessSpecular = lerp(waterRoughnessSpecular, 1, actorCoating.x);
 #		endif
+	}
 #	endif
 
 	float llDirLightMult = SharedData::linearLightingSettings.enableLinearLighting && !SharedData::linearLightingSettings.isDirLightLinear && (inWorld || inReflection) && !SharedData::InInterior ? SharedData::linearLightingSettings.dirLightMult : 1.0f;

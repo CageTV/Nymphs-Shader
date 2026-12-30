@@ -193,7 +193,9 @@ struct ParticleSim : Feature
 		float HalfDepth;
 		float Shade;
 		uint32_t Kind = 0;  // 0 cloud sheet crossed planes, 1 river mist sheets, 2 camera-facing billboard
-		float Pad[3] = {};
+		uint32_t LightRow = 0;  // row of this smoke puff in smokeLight
+		float RoofZ = 1.0e6f;   // roof a smoke puff thins out under, far above it when open
+		float Pad = 0.0f;
 	};
 	static_assert(sizeof(CloudSprite) == 80);
 
@@ -202,7 +204,8 @@ struct ParticleSim : Feature
 		float3 Position;
 		float Radius;
 		float Opacity;
-		float Pad[3] = {};
+		float RoofZ;
+		float Pad[2] = {};
 	};
 	static_assert(sizeof(SmokeOccluder) == 32);
 
@@ -296,6 +299,7 @@ struct ParticleSim : Feature
 		cloudStaticsHidden = false;
 		mistPatches.clear();
 		mistWorld = nullptr;
+		mistCity = false;
 		mistMorning = 0.0f;
 		smokePuffs.clear();
 		smokeSources.clear();
@@ -566,6 +570,7 @@ private:
 		float opacity = 1.0f;
 		float ceilingZ = std::numeric_limits<float>::max();
 		float ceilingTimer = 0.0f;
+		float roofFade = 1.0f;
 		float originX = 0.0f;
 		float originY = 0.0f;
 	};
@@ -615,12 +620,14 @@ private:
 	float cloudSheetAspect = 8.0f;
 	winrt::com_ptr<ID3D11ShaderResourceView> cloudSheet;
 	eastl::unique_ptr<Buffer> cloudBuffer;
+	eastl::unique_ptr<Texture2D> smokeLight;
 	winrt::com_ptr<ID3D11SamplerState> cloudSampler;
 	winrt::com_ptr<ID3D11ShaderResourceView> mistTile;
 	winrt::com_ptr<ID3D11SamplerState> mistSampler;
 	winrt::com_ptr<ID3D11VertexShader> cloudVS;
 	winrt::com_ptr<ID3D11PixelShader> cloudPS;
 	bool cloudCompileFailed = false;
+	winrt::com_ptr<ID3D11PixelShader> smokeLightPS;
 	/** @brief Records a_ref if it is a mountain cloud static and hides its card; false while its 3D is missing or not yet placed, so the caller can retry. */
 	bool TrackCloudRef(RE::TESObjectREFR* a_ref);
 	std::mutex loadedRefMutex;
@@ -670,6 +677,7 @@ private:
 	};
 	std::vector<MistPatch> mistPatches;
 	const RE::TESWorldSpace* mistWorld = nullptr;
+	bool mistCity = false;
 	float mistMorning = 0.0f;
 	/** @brief Keeps low mist patches drifting on open water around the camera on early mornings. */
 	void UpdateRiverMist(const RE::NiPoint3& a_cameraPosition, float a_deltaTime);

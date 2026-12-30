@@ -228,6 +228,7 @@ namespace
 	constexpr uint32_t kMaxEmberSources = 24;
 	constexpr uint32_t kMaxSmokeSources = 24;
 	constexpr uint32_t kMaxSmokePuffs = 480;
+	constexpr uint32_t kSmokeLightTexels = 8;
 	constexpr uint32_t kSmokeIndexFlag = 0x40000000u;
 	constexpr float kSmokeReach = 5000.0f;
 	constexpr float kSmokeAcquireReach = kSmokeReach * 0.9f;
@@ -239,9 +240,16 @@ namespace
 	constexpr float kSmokeDriftSpread = 0.3f;
 	constexpr float kSmokeCeilingReach = 3000.0f;
 	constexpr float kSmokeMaxRadius = 320.0f;
-	constexpr float kSmokeMinOpacity = 0.004f;
+	constexpr float kSmokeMinOpacity = 0.002f;
+	constexpr float kSmokeVanishDepth = 0.015f;
+	constexpr float kSmokeCastRise = 10.0f;
 	constexpr float kSmokeHoodGap = 60.0f;
 	constexpr float kSmokeCeilingRecheck = 0.4f;
+	constexpr float kSmokeOpenSky = 1.0e6f;
+	constexpr float kSmokeRoofShift = 200.0f;
+	constexpr float kSmokeRoofFadePerSecond = 0.5f;
+	constexpr float kSmokeThroughRoofFadePerSecond = 2.0f;
+	constexpr float kSmokeRoofProbe = 60.0f;
 	constexpr float kEmberSourcesPerSecond = 2.5f;
 	constexpr float kEmberCrackleChance = 0.08f;
 	constexpr float kEmberScanInterval = 0.5f;
@@ -299,8 +307,6 @@ namespace
 	} };
 	// Top and height in v of the six cloud strips stacked in skyrimcloudsheet01.dds, matching CloudShape01-06's UVs.
 	constexpr std::array<std::array<float, 2>, 6> kCloudBands{ { { 0.009f, 0.152f }, { 0.210f, 0.117f }, { 0.357f, 0.136f }, { 0.539f, 0.103f }, { 0.688f, 0.106f }, { 0.834f, 0.166f } } };
-	// Bands for smoke, which rolls freely: the third band has a flat base that would show as a straight cut.
-	constexpr std::array<size_t, 5> kSmokeBands{ 0, 1, 3, 4, 5 };
 
 	int32_t ClassifyCloudModel(const char* a_model)
 	{
@@ -405,6 +411,7 @@ namespace
 	constexpr uint32_t kFrameFlagWBOIT = 1u << 6;
 	constexpr uint32_t kFrameFlagSolidPass = 1u << 7;
 	constexpr uint32_t kFrameFlagFrontPass = 1u << 8;
+	constexpr uint32_t kFrameFlagSmokeLightPass = 1u << 9;
 	constexpr float kNoFrontDepth = 1.0e9f;
 	constexpr uint32_t kEventFlagLanding = 1u << 0;
 	constexpr uint32_t kEventFlagWade = 1u << 1;
@@ -1106,6 +1113,28 @@ void ParticleSim::SetupResources()
 		cloudBuffer->CreateSRV(srvDesc);
 	}
 
+	{
+		D3D11_TEXTURE2D_DESC desc{};
+		desc.Width = kSmokeLightTexels;
+		desc.Height = kMaxSmokePuffs;
+		desc.MipLevels = 1;
+		desc.ArraySize = 1;
+		desc.Format = DXGI_FORMAT_R16G16B16A16_FLOAT;
+		desc.SampleDesc.Count = 1;
+		desc.Usage = D3D11_USAGE_DEFAULT;
+		desc.BindFlags = D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE;
+		smokeLight = eastl::make_unique<Texture2D>(desc, "ParticleSim::SmokeLight");
+		D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc{};
+		srvDesc.Format = desc.Format;
+		srvDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
+		srvDesc.Texture2D.MipLevels = 1;
+		smokeLight->CreateSRV(srvDesc);
+		D3D11_RENDER_TARGET_VIEW_DESC rtvDesc{};
+		rtvDesc.Format = desc.Format;
+		rtvDesc.ViewDimension = D3D11_RTV_DIMENSION_TEXTURE2D;
+		smokeLight->CreateRTV(rtvDesc);
+	}
+
 	smokeOccluderBuffer = eastl::make_unique<Buffer>(StructuredBufferDesc<SmokeOccluder>(kMaxSmokePuffs, false, true), nullptr, "ParticleSim::SmokeOccluders");
 	{
 		D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc{};
@@ -1248,6 +1277,7 @@ void ParticleSim::ClearShaderCache()
 	cloudVS = nullptr;
 	cloudPS = nullptr;
 	cloudCompileFailed = false;
+	smokeLightPS = nullptr;
 	compositeVS = nullptr;
 	compositePS = nullptr;
 	compositeCompileFailed = false;
@@ -1427,12 +1457,16 @@ ID3D11PixelShader* ParticleSim::GetParticlePS()
 
 bool ParticleSim::PrepareCloudShaders()
 {
-	if ((!cloudVS || !cloudPS) && !cloudCompileFailed) {
-		cloudVS.attach(static_cast<ID3D11VertexShader*>(Util::CompileShader(L"Data\\Shaders\\ParticleSim\\ParticleVS.hlsl", { { "MOUNTAIN_CLOUD", nullptr } }, "vs_5_0")));
+	if ((!cloudVS || !cloudPS || !smokeLightPS) && !cloudCompileFailed) {
+		auto cloudVertexDefines = GetFeatureDefines();
+		cloudVertexDefines.push_back({ "MOUNTAIN_CLOUD", nullptr });
+		cloudVS.attach(static_cast<ID3D11VertexShader*>(Util::CompileShader(L"Data\\Shaders\\ParticleSim\\ParticleVS.hlsl", cloudVertexDefines, "vs_5_0")));
 		auto defines = GetPixelDefines();
 		defines.push_back({ "MOUNTAIN_CLOUD", nullptr });
 		cloudPS.attach(static_cast<ID3D11PixelShader*>(Util::CompileShader(L"Data\\Shaders\\ParticleSim\\ParticlePS.hlsl", defines, "ps_5_0")));
-		cloudCompileFailed = !cloudVS || !cloudPS;
+		defines.push_back({ "SMOKE_LIGHT", nullptr });
+		smokeLightPS.attach(static_cast<ID3D11PixelShader*>(Util::CompileShader(L"Data\\Shaders\\ParticleSim\\ParticlePS.hlsl", defines, "ps_5_0")));
+		cloudCompileFailed = !cloudVS || !cloudPS || !smokeLightPS;
 	}
 	return cloudVS && cloudPS;
 }
@@ -3329,6 +3363,22 @@ void ParticleSim::BuildCloudSprites()
 	}
 }
 
+namespace
+{
+	/** Walled cities are small worldspaces whose location, or one above it (Dragonsreach's porch), is a city or town. */
+	bool IsCityWorld(const RE::TESWorldSpace* a_world)
+	{
+		if (!a_world || !a_world->flags.any(RE::TESWorldSpace::Flag::kSmallWorld))
+			return false;
+		const RE::BGSLocation* location = a_world->location;
+		for (int depth = 0; location && depth < 8; ++depth, location = location->parentLoc) {
+			if (location->HasKeywordString("LocTypeCity") || location->HasKeywordString("LocTypeTown"))
+				return true;
+		}
+		return false;
+	}
+}
+
 void ParticleSim::UpdateRiverMist(const RE::NiPoint3& a_cameraPosition, float a_deltaTime)
 {
 	auto smoothstep = [](float a_edge0, float a_edge1, float a_value) {
@@ -3348,13 +3398,14 @@ void ParticleSim::UpdateRiverMist(const RE::NiPoint3& a_cameraPosition, float a_
 	if (world != mistWorld || !tes) {
 		mistPatches.clear();
 		mistWorld = world;
+		mistCity = IsCityWorld(world);
 	}
 	if (!tes)
 		return;
 
 	float morning = 0.0f;
 	const float wind = sky ? std::clamp(sky->windSpeed, 0.0f, 1.0f) : 0.0f;
-	if (settings.RiverMist > 0.0f && tes && sky && calendar && world && IsWildlifeWorld()) {
+	if (settings.RiverMist > 0.0f && tes && sky && calendar && world && !mistCity && IsWildlifeWorld()) {
 		const float hour = calendar->GetHour();
 		morning = smoothstep(4.0f, 5.5f, hour) * (1.0f - smoothstep(8.0f, 10.0f, hour));
 		morning *= 1.0f - 0.7f * smoothstep(0.3f, 0.8f, wind);
@@ -3473,23 +3524,35 @@ void ParticleSim::UpdateSmoke(const RE::NiPoint3& a_cameraPosition, float a_delt
 	std::erase_if(smokePuffs, [&](SmokePuff& a_puff) {
 		auto& sprite = a_puff.sprite;
 		const bool roofed = a_puff.ceilingZ < std::numeric_limits<float>::max();
-		const float limitZ = roofed ? std::max(a_puff.ceilingZ - a_puff.radius * 0.85f, a_puff.baseZ) : std::numeric_limits<float>::max();
-		const bool pooled = sprite.Position.z >= limitZ - 1.0f;
-		a_puff.age += a_deltaTime * (pooled ? 1.6f : 1.0f);
+		a_puff.age += a_deltaTime;
 		const float dx = sprite.Position.x - a_cameraPosition.x, dy = sprite.Position.y - a_cameraPosition.y, dz = sprite.Position.z - a_cameraPosition.z;
-		if (a_puff.age >= a_puff.lifetime || dx * dx + dy * dy + dz * dz > reachSq)
+		if (a_puff.age >= a_puff.lifetime || a_puff.roofFade <= 0.0f || dx * dx + dy * dy + dz * dz > reachSq)
 			return true;
 		if (roofed) {
 			a_puff.ceilingTimer -= a_deltaTime;
 			if (a_puff.ceilingTimer <= 0.0f) {
 				a_puff.ceilingTimer = kSmokeCeilingRecheck;
-				a_puff.ceilingZ = FindSmokeCeiling(RE::NiPoint3{ sprite.Position.x, sprite.Position.y, sprite.Position.z }, 0.0f);
+				auto ceilingAbove = [&](float a_z) {
+					return FindSmokeCeiling(RE::NiPoint3{ sprite.Position.x, sprite.Position.y, a_z }, std::max(a_puff.baseZ + kSmokeCastRise + kSmokeHoodGap - a_z, 0.0f));
+				};
+				a_puff.ceilingZ = ceilingAbove(sprite.Position.z);
+				// Nothing overhead means the puff passed the roof's edge, or drifted through a slope that is now just below it.
+				if (a_puff.ceilingZ == std::numeric_limits<float>::max())
+					a_puff.ceilingZ = ceilingAbove(sprite.Position.z - kSmokeRoofProbe);
 			}
 		}
+		// Each new hit moves the roof the puff sees gradually, so a beam or a sloping roof never changes the smoke within one frame. Beyond 1.5 radii the roof has no effect yet, so a much lower one starts from there.
+		if (a_puff.ceilingZ < sprite.RoofZ)
+			sprite.RoofZ = std::min(sprite.RoofZ, std::max(a_puff.ceilingZ, sprite.Position.z + a_puff.radius * 1.5f));
+		sprite.RoofZ += std::clamp(std::min(a_puff.ceilingZ, kSmokeOpenSky) - sprite.RoofZ, -kSmokeRoofShift * a_deltaTime, kSmokeRoofShift * a_deltaTime);
+		const float room = std::max(sprite.RoofZ - sprite.Position.z, 0.0f);
+		const float contact = 1.0f - smoothstep(0.1f, 1.3f, room / a_puff.radius);
+		// Smoke that reached the roof stays thin, so it cannot thicken again past the roof's edge.
+		a_puff.roofFade = std::max(std::min(a_puff.roofFade, 1.0f - contact), a_puff.roofFade - (room > 0.0f ? kSmokeRoofFadePerSecond : kSmokeThroughRoofFadePerSecond) * a_deltaTime);
 		const float height = sprite.Position.z - a_puff.baseZ;
 		const RE::NiPoint3 carried = windDirection * ((20.0f + 160.0f * wind) * smoothstep(-50.0f, 500.0f, height));
 		RE::NiPoint3 target = carried;
-		if (pooled) {
+		if (contact > 0.0f) {
 			float ox = sprite.Position.x - a_puff.originX, oy = sprite.Position.y - a_puff.originY;
 			const float outward = std::sqrt(ox * ox + oy * oy);
 			if (outward > 1.0f) {
@@ -3499,20 +3562,21 @@ void ParticleSim::UpdateSmoke(const RE::NiPoint3& a_cameraPosition, float a_delt
 				ox = sprite.Along.x;
 				oy = sprite.Along.y;
 			}
-			target.x += ox * 35.0f;
-			target.y += oy * 35.0f;
+			target.x += ox * 35.0f * contact;
+			target.y += oy * 35.0f * contact;
 		}
-		const float blend = std::min(a_deltaTime * (pooled ? 1.5f : 0.6f), 1.0f);
+		const float blend = std::min(a_deltaTime * std::lerp(0.6f, 1.5f, contact), 1.0f);
 		a_puff.velocity.x += (target.x - a_puff.velocity.x) * blend;
 		a_puff.velocity.y += (target.y - a_puff.velocity.y) * blend;
-		a_puff.velocity.z = pooled ? 0.0f : std::max(a_puff.velocity.z * (1.0f - std::min(a_deltaTime * 0.15f, 1.0f)), 10.0f);
+		// The rise slows with the room left, so the puff eases towards the roof and is never moved down.
+		a_puff.velocity.z = std::min(std::max(a_puff.velocity.z * (1.0f - std::min(a_deltaTime * 0.15f, 1.0f)), 10.0f), room * 1.2f);
 		sprite.Position.x += a_puff.velocity.x * a_deltaTime;
 		sprite.Position.y += a_puff.velocity.y * a_deltaTime;
-		sprite.Position.z = std::min(sprite.Position.z + a_puff.velocity.z * a_deltaTime, limitZ);
+		sprite.Position.z += a_puff.velocity.z * a_deltaTime;
 		// A plume widens in proportion to the distance it rises; wind mostly carries it along.
 		const float carriedSpeed = std::hypot(a_puff.velocity.x, a_puff.velocity.y);
-		const float travelled = (a_puff.velocity.z + carriedSpeed * (pooled ? 1.0f : kSmokeDriftSpread)) * a_deltaTime;
-		const float roomRadius = roofed ? std::clamp((a_puff.ceilingZ - a_puff.baseZ) * 0.8f, 15.0f, kSmokeMaxRadius) : kSmokeMaxRadius;
+		const float travelled = (a_puff.velocity.z + carriedSpeed * std::lerp(kSmokeDriftSpread, 1.0f, contact)) * a_deltaTime;
+		const float roomRadius = std::clamp((sprite.RoofZ - a_puff.baseZ) * 0.8f, 15.0f, kSmokeMaxRadius);
 		if (a_puff.radius < roomRadius)
 			a_puff.radius = std::min(a_puff.radius + a_puff.entrainment * travelled, roomRadius);
 		const float radius = a_puff.radius;
@@ -3523,7 +3587,8 @@ void ParticleSim::UpdateSmoke(const RE::NiPoint3& a_cameraPosition, float a_delt
 		const float life = a_puff.age / a_puff.lifetime;
 		// Overlap along the column grows with the radius, so anything slower than 1/radius would thicken the smoke as it rises; 5/3 is the plume dilution law.
 		const float thinning = std::pow(a_puff.startRadius / std::max(radius, a_puff.startRadius), 5.0f / 3.0f);
-		sprite.Opacity = a_puff.opacity * thinning * smoothstep(0.0f, 0.6f, a_puff.age) * (1.0f - smoothstep(0.4f, 1.0f, life)) * settings.FireSmoke;
+		// An optical depth: the pixel shader turns it into coverage. The offset lets a puff thin out completely before it stops being drawn.
+		sprite.Opacity = std::max(a_puff.opacity * thinning * smoothstep(0.0f, 1.0f, a_puff.age) * (1.0f - smoothstep(0.4f, 1.0f, life)) * a_puff.roofFade * settings.FireSmoke - kSmokeVanishDepth, 0.0f);
 		return false;
 	});
 
@@ -3540,27 +3605,23 @@ void ParticleSim::UpdateSmoke(const RE::NiPoint3& a_cameraPosition, float a_delt
 		const float size = sizeOf(source);
 		SmokePuff puff;
 		auto& sprite = puff.sprite;
-		const auto& band = kCloudBands[kSmokeBands[std::min(static_cast<size_t>(random() * static_cast<float>(kSmokeBands.size())), kSmokeBands.size() - 1)]];
 		puff.radius = std::clamp(source.w * 0.8f, 6.0f, 96.0f);
 		puff.startRadius = puff.radius;
 		puff.entrainment = 0.16f + 0.08f * random();
 		puff.lifetime = (6.0f + 9.0f * std::min(size, 1.0f)) * (0.8f + 0.4f * random());
-		puff.opacity = (0.28f + 0.12f * random()) * std::min(0.5f + size, 1.0f);
+		puff.opacity = (1.3f + 0.6f * random()) * std::min(0.5f + size, 1.0f);
 		puff.baseZ = source.z;
 		puff.velocity = { (random() - 0.5f) * 12.0f, (random() - 0.5f) * 12.0f, (40.0f + 30.0f * random()) * (0.6f + 0.4f * size) };
 		sprite.Position = { source.x + (random() - 0.5f) * source.w * 0.6f, source.y + (random() - 0.5f) * source.w * 0.6f, source.z + source.w * 2.0f + 10.0f };
 		sprite.Kind = 2;
 		puff.originX = source.x;
 		puff.originY = source.y;
-		puff.ceilingZ = FindSmokeCeiling(RE::NiPoint3{ sprite.Position.x, sprite.Position.y, source.z + 10.0f }, kSmokeHoodGap);
+		puff.ceilingZ = FindSmokeCeiling(RE::NiPoint3{ sprite.Position.x, sprite.Position.y, source.z + kSmokeCastRise }, kSmokeHoodGap);
 		puff.ceilingTimer = kSmokeCeilingRecheck * random();
+		sprite.RoofZ = std::min(puff.ceilingZ, kSmokeOpenSky);
 		if (puff.ceilingZ < std::numeric_limits<float>::max())
 			sprite.Position.z = std::min(sprite.Position.z, std::max(puff.ceilingZ - puff.radius * 0.85f, source.z));
 		sprite.HalfWidth = sprite.HalfHeight = sprite.HalfDepth = puff.radius;
-		sprite.BandTop = band[0];
-		sprite.BandHeight = band[1];
-		sprite.UStart = random();
-		sprite.UWidth = band[1] * cloudSheetAspect;
 		sprite.Seed = random();
 		sprite.Softness = puff.radius * 0.4f;
 		sprite.Shade = 0.42f + 0.14f * random();
@@ -3577,7 +3638,7 @@ uint32_t ParticleSim::UploadSmokeOccluders(ID3D11DeviceContext* a_context)
 		return 0;
 	for (const auto& puff : smokePuffs) {
 		if (puff.sprite.Opacity > kSmokeMinOpacity)
-			smokeOccluders.push_back({ puff.sprite.Position, puff.sprite.HalfHeight, puff.sprite.Opacity });
+			smokeOccluders.push_back({ puff.sprite.Position, puff.sprite.HalfHeight, puff.sprite.Opacity, puff.sprite.RoofZ });
 	}
 	const uint32_t count = static_cast<uint32_t>(smokeOccluders.size());
 	if (count == 0)
@@ -3629,6 +3690,7 @@ void ParticleSim::RenderClouds(const RE::NiPoint3& a_cameraPosition)
 		cloudOrder.erase(cloudOrder.begin(), cloudOrder.end() - kMaxCloudSprites);
 
 	cloudUpload.clear();
+	uint32_t smokeRows = 0;
 	for (const auto& [distanceSq, i] : cloudOrder) {
 		const bool mist = (i & kMistIndexFlag) != 0;
 		const bool smoke = (i & kSmokeIndexFlag) != 0;
@@ -3636,8 +3698,11 @@ void ParticleSim::RenderClouds(const RE::NiPoint3& a_cameraPosition)
 		const float spriteReach = mist ? kMistReach : (smoke ? kSmokeReach : reach);
 		const float edge = std::clamp((std::sqrt(distanceSq) - spriteReach * 0.75f) / (spriteReach * 0.25f), 0.0f, 1.0f);
 		sprite.Opacity *= (mist || smoke ? 1.0f : settings.CloudOpacity) * (1.0f - edge * edge * (3.0f - 2.0f * edge));
-		if (sprite.Opacity > (smoke ? kSmokeMinOpacity : 0.002f))
-			cloudUpload.push_back(sprite);
+		if (sprite.Opacity <= (smoke ? kSmokeMinOpacity : 0.002f))
+			continue;
+		if (smoke)
+			sprite.LightRow = smokeRows++;
+		cloudUpload.push_back(sprite);
 	}
 	const uint32_t count = static_cast<uint32_t>(cloudUpload.size());
 	debug.cloudSprites = count;
@@ -3696,6 +3761,26 @@ void ParticleSim::RenderClouds(const RE::NiPoint3& a_cameraPosition)
 	context->PSSetShaderResources(0, kPSResourceSlots, pixelResources);
 	context->PSSetSamplers(0, kPSSamplerSlots, pixelSamplers);
 	context->PSSetShader(cloudPS.get(), nullptr, 0);
+
+	if (smokeRows > 0) {
+		frameData.FrameFlags |= kFrameFlagSmokeLightPass;
+		frameConstants->Update(frameData);
+		const D3D11_VIEWPORT lightViewport{ 0.0f, 0.0f, static_cast<float>(kSmokeLightTexels), static_cast<float>(kMaxSmokePuffs), 0.0f, 1.0f };
+		context->RSSetViewports(1, &lightViewport);
+		ID3D11RenderTargetView* lightTarget = smokeLight->rtv.get();
+		context->OMSetRenderTargets(1, &lightTarget, nullptr);
+		context->OMSetBlendState(nullptr, nullptr, 0xFFFFFFFF);
+		context->PSSetShader(smokeLightPS.get(), nullptr, 0);
+		context->DrawInstanced(4, count * 3, 0, 0);
+		context->PSSetShader(cloudPS.get(), nullptr, 0);
+
+		frameData.FrameFlags &= ~kFrameFlagSmokeLightPass;
+		frameConstants->Update(frameData);
+		context->RSSetViewports(1, &viewport);
+		context->OMSetRenderTargets(0, nullptr, nullptr);
+		ID3D11ShaderResourceView* lightView = smokeLight->srv.get();
+		context->VSSetShaderResources(1, 1, &lightView);
+	}
 
 	if (wboitFrame) {
 		frameData.FrameFlags |= kFrameFlagFrontPass;
@@ -4097,7 +4182,7 @@ void ParticleSim::Render(RE::BSShaderAccumulator* a_accumulator)
 	debug.cloudSprites = 0;
 	const bool cloudShaders = cloudSheet && (settings.MountainClouds || settings.RiverMist > 0.0f || settings.FireSmoke > 0.0f) && PrepareCloudShaders();
 	const bool cloudsWanted = cloudShaders && settings.MountainClouds;
-	smokeActive = cloudShaders && settings.FireSmoke > 0.0f && !Util::IsInterior();
+	smokeActive = cloudShaders && smokeLightPS && mistTile && settings.FireSmoke > 0.0f && !Util::IsInterior();
 	if (clear || !cloudShaders || Util::IsInterior())
 		mistPatches.clear();
 	if (clear || !smokeActive)
@@ -4577,7 +4662,7 @@ void ParticleSim::DrawSettings()
 			ImGui::TextWrapped("%s", T(TKEY("cloud_distance_tooltip"), "How far from the camera (in game units) mountain clouds are drawn. They fade out over the last quarter."));
 		ImGui::SliderFloat(T(TKEY("river_mist"), "Morning River Mist"), &settings.RiverMist, 0.0f, 2.0f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
 		if (auto _tt = Util::HoverTooltipWrapper())
-			ImGui::TextWrapped("%s", T(TKEY("river_mist_tooltip"), "A thin band of mist lying on rivers and lakes around you from dawn until mid-morning, thinner in rain and blown away by strong wind. Not on frozen water. 0 turns it off."));
+			ImGui::TextWrapped("%s", T(TKEY("river_mist_tooltip"), "A thin band of mist lying on rivers and lakes around you from dawn until mid-morning, thinner in rain and blown away by strong wind. Not on frozen water or inside walled cities. 0 turns it off."));
 		ImGui::EndTabItem();
 	}
 

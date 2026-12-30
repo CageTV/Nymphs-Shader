@@ -27,6 +27,7 @@
 #include "Features/InteriorSun.h"
 #include "Features/LinearLighting.h"
 #include "Features/PerformanceOverlay.h"
+#include "Features/PerformanceOverlay/ABTesting/ABTesting.h"
 #include "Features/PostProcessing.h"
 #include "Features/RainRefraction.h"
 #include "Features/RemoteControl/NvPerf.h"
@@ -57,6 +58,7 @@
 #include "ShaderCache.h"
 #include "TruePBR.h"
 #include "Utils/FileSystem.h"
+#include "Utils/FrameLatch.h"
 #include "Utils/Game.h"
 #include "Utils/SettingsPatch.h"
 #include "Utils/SphericalHarmonics.h"
@@ -507,6 +509,8 @@ void State::Reset()
 	// an off-by-one to correct for.
 	globals::profiler->EndFrame(frameCount);
 
+	Util::EnvironmentControls::ReturnPauseAfterSave();
+
 	// Cache menu open states once per frame to avoid repeated IsMenuOpen calls
 	// (each call constructs a BSFixedString, which is expensive at scale).
 	if (auto ui = globals::game::ui) {
@@ -663,7 +667,7 @@ static void UpdateUserSettings(const std::filesystem::path& path, json& settings
 			return;
 		const auto previous = catalog.SerializeActiveState().value(PresetState::kBaseSettingsCustomizationsKey, json::object());
 		const UserSettingsUpdates::Context context{ defaults, BuildPresetBootSettings(),
-			BaselineManager::GetSingleton()->BuildCustomizationSources(), previous };
+			BaselineManager::GetSingleton()->BuildCustomizationSources(previous), previous };
 		if (UserSettingsUpdates::Apply(*document, context) &&
 			Util::FileHelpers::WriteJsonAtomically(path, *document, 1, "user settings update")) {
 			settings = std::move(*document);
@@ -702,7 +706,7 @@ void State::Load(ConfigMode a_configMode, bool a_allowReload)
 	const auto previousFormRoots = catalog.GetActiveFormPackRoots();
 	const bool reloadFormEdits = a_configMode == ConfigMode::USER && (!restoring || FormEditSources::CanChangePacks());
 	auto* overrideManager = SettingsOverrideManager::GetSingleton();
-	const json previousCatalog{ { UnifiedPresetCatalog::kUserSettingsKey, catalog.SerializeActiveState() } };
+	json previousCatalog{ { UnifiedPresetCatalog::kUserSettingsKey, catalog.SerializeActiveState() } };
 	const auto previousFeatureBases = featureSettingsBases;
 	const auto previousUserEdits = userFeatureEdits;
 	const auto previousBootPreferences = userBootPreferences;
@@ -763,6 +767,7 @@ void State::Load(ConfigMode a_configMode, bool a_allowReload)
 	}
 	settings = defaultSettingsBaseline;
 	json userSettings = json::object();
+	bool importingUserSettings = false;
 	if (a_configMode == ConfigMode::USER) {
 		std::ifstream userFile(userConfigFilePath);
 		if (userFile.is_open()) {
@@ -774,6 +779,7 @@ void State::Load(ConfigMode a_configMode, bool a_allowReload)
 				} else {
 					userSettings = std::move(parsed);
 					userFile.close();
+					importingUserSettings = !userSettings.contains(UserSettingsUpdates::kRevisionKey);
 					UpdateUserSettings(userConfigFilePath, userSettings, defaultSettingsBaseline["Disable at Boot"]);
 				}
 			} catch (const json::exception& e) {
@@ -789,6 +795,10 @@ void State::Load(ConfigMode a_configMode, bool a_allowReload)
 		CaptureSavedSettingsFields(userSettings);
 	if (a_configMode == ConfigMode::USER)
 		userSettings["Presets"] = PresetPreferences::Restore(userSettings.value("Presets", json::object()));
+	// Saves after a rolled-back load would otherwise drop the mark that lets the next one resume the import.
+	const auto importMark = json::json_pointer{} / UnifiedPresetCatalog::kUserSettingsKey / PresetState::kBaseSettingsCustomizationsKey / PresetState::kImportingKey;
+	if (userSettings.contains(importMark))
+		previousCatalog[importMark] = true;
 	Feature::MigrateConfigSettings(userSettings);
 	if (const auto boot = userSettings.find("Disable at Boot"); boot != userSettings.end())
 		*boot = PresetState::NormalizeBootPreferences(*boot, defaultSettingsBaseline["Disable at Boot"],
@@ -823,9 +833,10 @@ void State::Load(ConfigMode a_configMode, bool a_allowReload)
 	}
 	if (a_configMode == ConfigMode::USER) {
 		const auto presetState = catalog.SerializeActiveState();
-		const auto reconciled = BaseSettingsCustomization::Reconcile(
-			presetState.value(PresetState::kBaseSettingsCustomizationsKey, json::object()),
-			baselines->BuildCustomizationSources(), baselineMasks);
+		const auto previousState = presetState.value(PresetState::kBaseSettingsCustomizationsKey, json::object());
+		auto owned = baselineMasks;
+		const auto sources = baselines->BuildCustomizationSources(previousState, &owned);
+		const auto reconciled = BaseSettingsCustomization::Reconcile(previousState, sources, owned, importingUserSettings);
 		baseSettingsInvalidations = reconciled.removed;
 		Util::Settings::RestoreSettings(userSettings, json::object(), reconciled.removed);
 		catalog.SetBaseSettingsCustomizations(reconciled.state);
@@ -1143,7 +1154,9 @@ bool State::ReapplyPresetLayers()
 		if (feature->UsesMainSettings())
 			active[feature->GetName()] = baselines->BuildFeatureBaseline(feature->GetShortName(), defaultSettingsBaseline[feature->GetName()]);
 	active["Disable at Boot"] = BuildPresetBootSettings();
-	const auto reconciled = BaseSettingsCustomization::Reconcile(previousState, baselines->BuildCustomizationSources(), active);
+	auto owned = active;
+	const auto sources = baselines->BuildCustomizationSources(previousState, &owned);
+	const auto reconciled = BaseSettingsCustomization::Reconcile(previousState, sources, owned);
 	Util::Settings::RestoreSettings(personal, json::object(), reconciled.removed);
 	Util::Settings::RestoreSettings(pending, json::object(), reconciled.removed);
 	auto retainedEdits = userFeatureEdits;
@@ -1909,6 +1922,9 @@ void State::Save(ConfigMode a_configMode, bool a_isExplicitUserSave)
 	json userBaseSettings;
 	auto* overrideManager = SettingsOverrideManager::GetSingleton();
 	try {
+		// A running test swaps the live settings, so put the user's own back before saving them.
+		if (a_configMode == ConfigMode::USER)
+			ABTestingManager::GetSingleton()->Stop();
 		SaveToJson(settings);
 		if (a_configMode == ConfigMode::USER) {
 			userBaseSettings = settings;
@@ -1919,7 +1935,7 @@ void State::Save(ConfigMode a_configMode, bool a_isExplicitUserSave)
 				if (!feature->loaded)
 					customizationValues.erase(feature->GetName());
 			presetState[PresetState::kBaseSettingsCustomizationsKey] = BaseSettingsCustomization::SaveEdits(
-				presetState.value(PresetState::kBaseSettingsCustomizationsKey, json::object()), customizationValues, overrideManager->GetAppliedSettings());
+				presetState.value(PresetState::kBaseSettingsCustomizationsKey, json::object()), customizationValues, overrideManager->GetAppliedSettings(), featureSettingsBases);
 			presetState[PresetState::kBootPreferencesVersionKey] = PresetState::kBootPreferencesVersion;
 			for (auto* feature : Feature::GetFeatureList()) {
 				const auto name = feature->GetName();
@@ -2032,8 +2048,9 @@ bool State::SaveFeaturePreference(const json& patch, bool trackInSnapshot)
 		auto presetState = UnifiedPresetCatalog::GetSingleton().SerializeActiveState();
 		presetState[PresetState::kBaseSettingsCustomizationsKey] = BaseSettingsCustomization::SaveEdits(
 			presetState.value(PresetState::kBaseSettingsCustomizationsKey, json::object()), patch,
-			SettingsOverrideManager::GetSingleton()->GetAppliedSettings());
-		settings = BaseSettingsCustomization::UserLayer(std::move(settings), presetState.at(PresetState::kBaseSettingsCustomizationsKey));
+			SettingsOverrideManager::GetSingleton()->GetAppliedSettings(), featureSettingsBases);
+		const auto& custom = presetState.at(PresetState::kBaseSettingsCustomizationsKey);
+		Util::Settings::RestoreSettings(settings, custom.at("edits"), Util::Settings::SelectSettings(patch, custom.value("active", json::object())));
 		settings[UnifiedPresetCatalog::kUserSettingsKey] = std::move(presetState);
 		std::filesystem::create_directories(Util::PathHelpers::GetCommunityShaderPath());
 
@@ -2161,6 +2178,11 @@ void State::SetDefines(std::string a_defines)
 			continue;
 		}
 		std::string name = pystring::strip(token[0]);
+		// Older versions saved LLFDEBUG here; Light Limit Fix sets it itself while its visualisation is on.
+		if (name == "LLFDEBUG") {
+			logger::warn("Ignoring Light Limit Fix shader define {}", name);
+			continue;
+		}
 		std::string definition = token.size() == 2 ? pystring::strip(token[1]) : std::string{};
 		definesString += pystring::strip(define) + ";";
 		parsedDefines.emplace_back(std::move(name), std::move(definition));
@@ -2643,11 +2665,15 @@ void State::UpdateSharedData([[maybe_unused]] bool a_inWorld, [[maybe_unused]] b
 			tiles.fill(float4(0.0f, 0.0f, 0.0f, -FLT_MAX));
 			return tiles;
 		}();
-		if (a_inWorld) {
+		// Shoreline grass must see the same water height in its depth and color draws.
+		static Util::FrameLatch waterFrame;
+		auto* worldCamera = a_prepass ? Util::FindWorldCameraEntry() : nullptr;
+		const auto* eyePosition = worldCamera ? worldCamera->GetPosAdjust(0) : nullptr;
+		if (waterFrame.TryAdvance(frameCount, eyePosition || a_inWorld)) {
 			for (int i = -2; i <= 2; i++) {
 				for (int k = -2; k <= 2; k++) {
 					int waterTile = (i + 2) + ((k + 2) * 5);
-					waterTiles[waterTile] = Util::TryGetWaterData((float)i * 4096.0f, (float)k * 4096.0f);
+					waterTiles[waterTile] = Util::TryGetWaterData(i * Util::ExteriorCellSize, k * Util::ExteriorCellSize, eyePosition);
 				}
 			}
 		}

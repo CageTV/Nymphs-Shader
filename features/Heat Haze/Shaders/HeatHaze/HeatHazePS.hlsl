@@ -58,7 +58,8 @@ float4 main(HeatHaze::Interpolants input) : SV_Target
 	offset = clamp(offset, -MaxOffset, MaxOffset);
 
 	float2 screenUV = input.Position.xy * SharedData::BufferDim.zw;
-	float2 sampleUV = min(saturate(screenUV + offset), HeatHaze::UVMax);
+	// The offset is a share of the view, which fills only the rendered part of the buffer
+	float2 sampleUV = min(saturate(screenUV + offset * FrameBuffer::DynamicResolutionParams1.xy), HeatHaze::UVMax);
 
 	float sampleViewDepth = SharedData::GetScreenDepth(SceneDepth.Load(int3(sampleUV * SharedData::BufferDim.xy, 0)));
 	if (sampleViewDepth < input.ViewDepth - ForegroundMargin)

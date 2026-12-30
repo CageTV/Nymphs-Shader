@@ -210,6 +210,16 @@ bool LightLimitFix::MatchesPerformanceProfile(PerfProfile profile) const
 	       std::abs(settings.ShadowSettings.CasterCullAngularMin - preset.cull) <= kEpsilon;
 }
 
+std::vector<std::pair<std::string_view, std::string_view>> LightLimitFix::GetShaderDefineOptions()
+{
+	std::vector<std::pair<std::string_view, std::string_view>> result;
+	if (EnableLightsVisualisation) {
+		result.push_back({ "LLFDEBUG", "" });
+	}
+
+	return result;
+}
+
 void LightLimitFix::DrawSettings()
 {
 	ShadowCasterManager::ClearHighlight();
@@ -517,7 +527,6 @@ void LightLimitFix::DrawLightDebugSettings()
 
 		currentEnableLightsVisualisation = EnableLightsVisualisation;
 		if (previousEnableLightsVisualisation != currentEnableLightsVisualisation) {
-			globals::state->SetDefines(EnableLightsVisualisation ? "LLFDEBUG" : "");
 			globals::shaderCache->Clear(RE::BSShader::Type::Lighting);
 			previousEnableLightsVisualisation = currentEnableLightsVisualisation;
 		}

@@ -4,7 +4,7 @@
     "DisableInInteriors": true,
     "DisableInLoadingScreen": true,
     "DisableInWorldMap": true,
-    "EnableIBL": 0,
+    "EnableIBL": 1,
     "EnableReflectionFallback": 0,
     "EnvIBLSaturation": 1,
     "EnvIBLScale": 0.75,
