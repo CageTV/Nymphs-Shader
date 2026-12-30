@@ -10,6 +10,7 @@
 #include "Menu/AdvancedSettingsRenderer.h"
 #include "Menu/ThemeManager.h"
 #include "NativeMenu/NativeMenu.h"
+#include "NymphsQuality.h"
 #include "OSAPI/OSPluginApi.h"
 #include "ShaderCache.h"
 #include "State.h"
@@ -113,6 +114,8 @@ void MessageHandler(SKSE::MessagingInterface::Message* message)
 			AdvancedSettingsRenderer::ResetDevelopmentConditionsState();
 			if (errors.empty())
 				Feature::ForEachLoadedFeature("GameReset", [](Feature* feature) { feature->GameReset(); });
+			if (message->type == SKSE::MessagingInterface::kNewGame)
+				NymphsQuality::OnGameLoaded();
 			break;
 		}
 	case SKSE::MessagingInterface::kPostPostLoad:
@@ -181,6 +184,7 @@ void MessageHandler(SKSE::MessagingInterface::Message* message)
 				globals::state->startupMenuInitializationComplete.store(true, std::memory_order_release);
 
 				NativeMenu::Register();
+				NymphsQuality::OnDataLoaded();
 			}
 
 			break;
@@ -193,6 +197,7 @@ void MessageHandler(SKSE::MessagingInterface::Message* message)
 			AdvancedSettingsRenderer::ResetDevelopmentConditionsState();
 			if (errors.empty())
 				Feature::ForEachLoadedFeature("GameLoaded", [](Feature* feature) { feature->GameLoaded(); });
+			NymphsQuality::OnGameLoaded();
 			break;
 		}
 	}
