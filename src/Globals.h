@@ -41,6 +41,7 @@ struct TerrainShadows;
 struct TreeWind;
 struct UnifiedWater;
 struct VanillaFresnel;
+struct BodyDeformation;
 struct VolumetricLighting;
 struct VR;
 class ViewAtmosphere;
@@ -162,6 +163,7 @@ namespace globals
 		extern TreeWind treeWind;
 		extern UnifiedWater unifiedWater;
 		extern VanillaFresnel vanillaFresnel;
+		extern BodyDeformation bodyDeformation;
 		extern VolumetricLighting volumetricLighting;
 		extern VR vr;
 		extern ViewAtmosphere viewAtmosphere;

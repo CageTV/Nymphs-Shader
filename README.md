@@ -2,7 +2,7 @@
   <img src="package/Interface/CommunityShaders/Icons/Nymphs%20Shader%20Logo/nymphs-banner.png" alt="Nymphs Shader" width="100%">
 </p>
 
-<h1 align="center">Nymphs Shader 2.0.3 "Nerdy"</h1>
+<h1 align="center">Nymphs Shader 2.0.7 "Nerdy"</h1>
 
 <p align="center">A Community Shader for Nymphs Savage World.</p>
 
@@ -24,6 +24,8 @@ with it. If the Community Shaders team would like to incorporate any of it, plea
 ## What is different from Open Shaders
 
 - Nymphs name, logo, green theme, banner and links.
+- A **Nymphs Quality** page in the System menu.
+- Body Deformation (under Characters), ported from [Better Body Deformation](https://github.com/asdasdduck/Better-Body-Deformation) by asdasdduck (GPL-3.0); turn that mod off.
 - The **Nymphs Shader** preset, built on Babyjawz's settings for the Nymphs list.
 - A **Terrain Physics** page in the shader menu. It edits the settings of the separate
   [Terrain Physics](https://github.com/CageTV/Terrain-Physics) plugin.

@@ -171,6 +171,9 @@ private:
 	std::atomic_bool mapMenuOpen{ false };
 
 	void SetFlowmapTex(const RE::NiPointer<RE::NiSourceTexture>& tex) const;
+	/** @brief Loads the water mesh, flowmap and caches; queued by DataLoaded. */
+	void LoadWaterData();
+
 	/** @brief Returns whether DataLoaded published validated water resources for hooks and shaders. */
 	bool IsWaterDataReady() const;
 	bool IsExteriorWorldspaceActive() const;

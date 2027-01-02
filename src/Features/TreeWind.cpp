@@ -270,6 +270,7 @@ void TreeWind::PostPostLoad()
 void TreeWind::BeginDraw(RE::BSRenderPass* a_pass)
 {
 	drawBendWeights = nullptr;
+	drawSkinned = a_pass && a_pass->geometry && a_pass->geometry->GetGeometryRuntimeData().skinInstance;
 	if (!swayActive || !a_pass || !a_pass->geometry)
 		return;
 	const auto kind = TreeShapes::Classify(a_pass->geometry, a_pass->shaderProperty, settings.TreeModSupport, a_pass->geometry->world.scale);
@@ -279,6 +280,7 @@ void TreeWind::BeginDraw(RE::BSRenderPass* a_pass)
 void TreeWind::EndDraw()
 {
 	drawBendWeights = nullptr;
+	drawSkinned = false;
 }
 
 void TreeWind::SetupResources()
@@ -368,8 +370,6 @@ void TreeWind::Reset()
 
 void TreeWind::SetShaderResources(ID3D11DeviceContext* a_context)
 {
-	if (!swayActive)
-		return;
 	const auto shader = globals::state->currentShader;
 	if (!shader)
 		return;
@@ -378,11 +378,19 @@ void TreeWind::SetShaderResources(ID3D11DeviceContext* a_context)
 	ID3D11Buffer* buffer = nullptr;
 	// Standard tree LOD draws only trees, and sways from its instance data without bend data
 	if (type == RE::BSShader::Type::DistantTree) {
+		if (!swayActive)
+			return;
 		buffer = windOnCB->CB();
 	} else if (type == RE::BSShader::Type::Lighting || type == RE::BSShader::Type::Utility) {
-		buffer = drawBendWeights ? windOnCB->CB() : windOffCB->CB();
+		// Skinned shaders do not sway and read Body Deformation's table from this slot
+		if (drawSkinned) {
+			boundWindCB = nullptr;
+			return;
+		}
+		// Bound while sway is off as well, so a bone table left in the slot is never read as wind
+		buffer = swayActive && drawBendWeights ? windOnCB->CB() : windOffCB->CB();
 		// A draw without bend data reads the off buffer and never samples its data slot, so the last bend data can stay
-		if (drawBendWeights && drawBendWeights != boundBendWeights) {
+		if (swayActive && drawBendWeights && drawBendWeights != boundBendWeights) {
 			a_context->VSSetShaderResources(kWindVertexDataSlot, 1, &drawBendWeights);
 			boundBendWeights = drawBendWeights;
 		}

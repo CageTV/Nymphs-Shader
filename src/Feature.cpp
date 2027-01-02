@@ -66,6 +66,7 @@
 #include "Features/Upscaling.h"
 #include "Features/VR.h"
 #include "Features/VanillaFresnel.h"
+#include "Features/BodyDeformation.h"
 #include "Features/ViewAtmosphere.h"
 #include "Features/VolumetricLighting.h"
 #include "Features/VolumetricShadows.h"
@@ -306,6 +307,7 @@ namespace
 			&globals::features::terrainBlending,
 			&globals::features::terrainHelper,
 			&globals::features::vanillaFresnel,
+			&globals::features::bodyDeformation,
 			&globals::features::volumetricLighting,
 			&globals::features::viewAtmosphere,
 			&globals::features::lodBlending,

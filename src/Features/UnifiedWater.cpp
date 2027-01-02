@@ -287,6 +287,16 @@ bool UnifiedWater::IsOverlayVisible() const
 
 void UnifiedWater::DataLoaded()
 {
+	// SkyrimFastStart answers file lookups from a directory snapshot until its own DataLoaded handler
+	// has run, so a flowmap written before then looks missing. Load after every handler has finished.
+	if (const auto tasks = SKSE::GetTaskInterface())
+		tasks->AddTask([this] { LoadWaterData(); });
+	else
+		LoadWaterData();
+}
+
+void UnifiedWater::LoadWaterData()
+{
 	if (IsWaterDataReady())
 		return;
 

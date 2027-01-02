@@ -14,6 +14,9 @@
  */
 struct TreeWind : Feature
 {
+	/** @brief Forget the buffer last bound to VS b8, after another feature has used the slot. */
+	void InvalidateWindSlot() { boundWindCB = nullptr; }
+
 private:
 	static constexpr std::string_view MOD_ID = "195280";
 
@@ -121,6 +124,8 @@ private:
 	// What Tree Wind last bound at VS b3 and t120 this frame: nothing else binds those slots, so a draw that
 	// needs the same buffer skips the call. Cleared every frame in Reset, so each frame binds afresh.
 	ID3D11Buffer* boundWindCB = nullptr;
+	// The current draw is skinned, so VS b8 holds Body Deformation's bone table
+	bool drawSkinned = false;
 	ID3D11ShaderResourceView* boundBendWeights = nullptr;
 	bool swayActive = false;  // set once per frame in Reset: sway on and no map menu open
 

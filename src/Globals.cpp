@@ -68,6 +68,7 @@
 #include "Features/Upscaling.h"
 #include "Features/VR.h"
 #include "Features/VanillaFresnel.h"
+#include "Features/BodyDeformation.h"
 #include "Features/ViewAtmosphere.h"
 #include "Features/VolumetricLighting.h"
 #include "Features/VolumetricShadows.h"
@@ -127,6 +128,7 @@ namespace globals
 		TreeWind treeWind{};
 		UnifiedWater unifiedWater{};
 		VanillaFresnel vanillaFresnel{};
+		BodyDeformation bodyDeformation{};
 		VolumetricLighting volumetricLighting{};
 		VR vr{};
 		ViewAtmosphere viewAtmosphere{};
